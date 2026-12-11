@@ -29,6 +29,11 @@ font = re.search(r'<link rel="stylesheet" href="[^"]*pretendard[^"]*">', src).gr
 icon = re.search(r'<link rel="icon"[^>]*>', src).group(0)
 ga_id = re.search(r"window.GA_ID='([^']+)'", src).group(1)
 
+# 글별 검색 정보(선택): tools/post_meta.json
+# {"글ID": {"title": 검색용 제목, "description": 설명문, "published": 발행일, "modified": 수정일, "ld": 구조화 데이터}}
+meta_path = ROOT / "tools" / "post_meta.json"
+post_meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+
 # 기존 사이트맵 날짜
 old_dates = {}
 sm_path = ROOT / "sitemap.xml"
@@ -134,7 +139,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} | 그로스원랩</title>
+<title>{seo_title} | 그로스원랩</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
 {icon}
@@ -144,7 +149,7 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="article:published_time" content="{date}">
+<meta property="article:published_time" content="{date}">{modified_tag}
 <script type="application/ld+json">{ld}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ga}');</script>
@@ -182,10 +187,12 @@ for key, items in posts.items():
         if not pid or pid not in md:
             continue
         text = md[pid]
+        pm = post_meta.get(pid, {})
         url = f"{SITE}/post/{pid}/"
-        date = pub_date(pid, text)
-        desc = describe(text)
-        ld = {
+        date = pm.get("published") or pub_date(pid, text)
+        modified = pm.get("modified") or ""
+        desc = pm.get("description") or describe(text)
+        ld = pm.get("ld") or {
             "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
             "datePublished": date, "inLanguage": "ko", "url": url, "mainEntityOfPage": url,
             "articleSection": CATS[key],
@@ -193,14 +200,15 @@ for key, items in posts.items():
             "publisher": {"@type": "Organization", "name": "그로스원랩", "url": SITE},
         }
         page = PAGE.format(
-            title=esc(title), desc=html.escape(desc), url=url, icon=icon, date=date,
+            title=esc(title), seo_title=esc(pm.get("title") or title), desc=html.escape(desc),
+            modified_tag=f'\n<meta property="article:modified_time" content="{modified}">' if modified else "", url=url, icon=icon, date=date,
             ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), ga=ga_id, font=font, style=style,
             cat=esc(CATS[key]), num=esc(num), body=render(text),
         )
         out = ROOT / "post" / pid / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
-        built.append((pid, date))
+        built.append((pid, max(date, modified)))
 
 lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
          f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{max(d for _, d in built)}</lastmod>\n  </url>"]
