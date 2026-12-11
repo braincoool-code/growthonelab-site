@@ -43,6 +43,11 @@ def esc(t):
     return html.escape(t, quote=False)
 
 
+def inl(t):
+    """[글자](https://주소) 를 누를 수 있는 링크로. index.html 의 inl() 과 같은 규칙."""
+    return re.sub(r'\[([^\]]+)\]\((https?://[^\s)"]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', esc(t))
+
+
 def render(text):
     """index.html 의 render() 와 같은 규칙. ```bash 코드 묶음도 처리한다."""
     out, lst, lt, rows, code = [], None, "", None, None
@@ -101,13 +106,13 @@ def render(text):
             continue
         if t.startswith("- "):
             if lt != "ul": close()
-            lt = "ul"; lst = lst or []; lst.append(f"<li>{esc(t[2:])}</li>"); continue
+            lt = "ul"; lst = lst or []; lst.append(f"<li>{inl(t[2:])}</li>"); continue
         m = re.match(r"^\d+\.\s(.*)", t)
         if m:
             if lt != "ol": close()
-            lt = "ol"; lst = lst or []; lst.append(f"<li>{esc(m.group(1))}</li>"); continue
+            lt = "ol"; lst = lst or []; lst.append(f"<li>{inl(m.group(1))}</li>"); continue
         close()
-        out.append(f'<p class="q">{esc(t)}</p>' if re.match(r"^Q\.\s", t) else f"<p>{esc(t)}</p>")
+        out.append(f'<p class="q">{inl(t)}</p>' if re.match(r"^Q\.\s", t) else f"<p>{inl(t)}</p>")
     close()
     return "".join(out)
 
@@ -129,6 +134,11 @@ def pub_date(pid, text):
     return old_dates.get(pid, DEFAULT_DATE)
 
 
+def mod_date(text):
+    m = re.search(r"(\d{4})년 (\d{1,2})월 (\d{1,2})일 수정", text[:200])
+    return f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else ""
+
+
 PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -144,7 +154,7 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
-<meta property="article:published_time" content="{date}">
+<meta property="article:published_time" content="{date}">{modmeta}
 <script type="application/ld+json">{ld}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ga}');</script>
@@ -185,6 +195,7 @@ for key, items in posts.items():
         url = f"{SITE}/post/{pid}/"
         date = pub_date(pid, text)
         desc = describe(text)
+        mod = mod_date(text)
         ld = {
             "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
             "datePublished": date, "inLanguage": "ko", "url": url, "mainEntityOfPage": url,
@@ -192,15 +203,18 @@ for key, items in posts.items():
             "author": {"@type": "Person", "name": "이옥겸", "jobTitle": "그로스원랩 대표", "url": f"{SITE}/#founder"},
             "publisher": {"@type": "Organization", "name": "그로스원랩", "url": SITE},
         }
+        if mod:
+            ld["dateModified"] = mod
         page = PAGE.format(
             title=esc(title), desc=html.escape(desc), url=url, icon=icon, date=date,
+            modmeta=f'\n<meta property="article:modified_time" content="{mod}">' if mod else "",
             ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), ga=ga_id, font=font, style=style,
             cat=esc(CATS[key]), num=esc(num), body=render(text),
         )
         out = ROOT / "post" / pid / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
-        built.append((pid, date))
+        built.append((pid, mod or date))
 
 lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
          f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{max(d for _, d in built)}</lastmod>\n  </url>"]
