@@ -529,7 +529,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="f"><label for="n">이름</label><input id="n" name="이름" autocomplete="name" required></div>
       <div class="f"><label for="c">회사명</label><input id="c" name="회사명" autocomplete="organization"></div>
       <div class="f"><label for="t">가장 가까운 상황</label><select id="t" name="상황"></select></div>
-      <div class="f"><label for="w">그로스원랩을 어떻게 알게 되셨나요?</label><select id="w" name="알게 된 경로"><option value="">골라 주세요</option><option>네이버 블로그</option><option>네이버 검색</option><option>구글 검색</option><option>ChatGPT 등 AI 답변</option><option>스레드</option><option>링크드인</option><option>인스타그램</option><option>강의·세미나</option><option>지인 소개</option><option>기타</option></select></div>
+      <div class="f"><label for="w">어디서 보셨나요?</label><select id="w" name="알게 된 경로"><option value="">골라 주세요</option><option>네이버 블로그</option><option>유튜브</option><option>인스타그램</option><option>스레드</option><option>X(트위터)</option><option>링크드인</option><option>틱톡</option><option>네이버 클립</option><option>티스토리</option><option>검색(네이버·구글)</option><option>ChatGPT 등 AI 답변</option><option>강의·세미나</option><option>지인 소개</option><option>기타</option></select><input type="hidden" id="us" name="utm_source"></div>
       <div class="f"><label for="p">연락처 (전화 또는 이메일)</label><input id="p" name="연락처" required></div>
       <div class="f"><label for="m">지금 가장 막힌 것</label><textarea id="m" name="내용"></textarea></div>
       <button class="btn" type="submit">메일로 상담 신청 보내기</button>
@@ -789,6 +789,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   try{history.scrollRestoration='manual';}catch(e){}
   function top0(){try{window.scrollTo(0,0);}catch(e){}}
   setTimeout(top0,0); window.addEventListener('load',function(){setTimeout(top0,0);});
+  /* 주소에 utm_source가 있으면 문의 메일에 같이 담는다(없으면 보내지 않음) */
+  try{var us=new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('utm_source')||'',usEl=document.getElementById('us');if(us){sessionStorage.setItem('utm_source',us);usEl.value=us;}else{usEl.disabled=true;}}catch(e){}
   document.getElementById('form').addEventListener('submit',function(){
     document.getElementById('sent').style.display='block';
     try{gtag('event','generate_lead',{method:'mail_form',heard_from:document.getElementById('w').value||'미선택'});}catch(e){}
