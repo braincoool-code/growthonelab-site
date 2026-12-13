@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:이;옥겸;;;
+FN;CHARSET=UTF-8:이옥겸
+ORG;CHARSET=UTF-8:그로스원랩
+TITLE;CHARSET=UTF-8:대표
+TEL;TYPE=WORK,VOICE:050-6683-1027
+EMAIL;TYPE=WORK:founder@growthonelab.com
+URL:https://growthonelab.com/
+NOTE;CHARSET=UTF-8:성장 컨설팅 · 중화권 진출 · AI 전환. 글쓰는 글로벌 마케터 겨미쌤.
+END:VCARD
