@@ -127,6 +127,29 @@ def describe(text):
     return ""
 
 
+OG_IMAGE = f"{SITE}/images/og-default.png"
+
+
+def faq_items(text):
+    """'## 자주 묻는 질문' 구역의 'Q. 질문' 줄과 그 아래 답 문단을 (질문, 답) 목록으로 꺼낸다."""
+    sec = re.search(r"^## 자주 묻는 질문\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    if not sec:
+        return []
+    items = []
+    for block in re.split(r"(?m)^(?=Q\.\s)", sec.group(1)):
+        # 답은 질문 바로 다음 문단 하나까지만 (글 마무리 문단이 답에 섞이지 않게)
+        paras = [p.strip() for p in re.split(r"\n\s*\n", block.strip()) if p.strip()]
+        if not paras or not paras[0].startswith("Q."):
+            continue
+        first = [l.strip() for l in paras[0].split("\n") if l.strip()]
+        q = re.sub(r"^Q\.\s*", "", first[0])
+        rest = first[1:] or ([l.strip() for l in paras[1].split("\n") if l.strip()] if len(paras) > 1 else [])
+        a = " ".join(re.sub(r"^A\.\s*", "", l) for l in rest)
+        if q and a:
+            items.append((q, a))
+    return items
+
+
 def pub_date(pid, text):
     m = re.search(r"(\d{4})년 (\d{1,2})월 (\d{1,2})일", text[:200])
     if m:
@@ -149,6 +172,11 @@ PAGE = """<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{og_image}">
 <meta property="article:published_time" content="{date}">{modified_tag}
 <script type="application/ld+json">{ld}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
@@ -182,6 +210,7 @@ PAGE = """<!DOCTYPE html>
 """
 
 built = []
+llms = []
 for key, items in posts.items():
     for num, title, pid in items:
         if not pid or pid not in md:
@@ -198,11 +227,20 @@ for key, items in posts.items():
             "articleSection": CATS[key],
             "author": {"@type": "Person", "name": "이옥겸", "jobTitle": "그로스원랩 대표", "url": f"{SITE}/#founder"},
             "publisher": {"@type": "Organization", "name": "그로스원랩", "url": SITE},
+            "image": OG_IMAGE,
         }
+        # 본문에 '## 자주 묻는 질문'(Q. 질문 / 답) 이 있는데 FAQ 구조화 데이터가 없으면 자동으로 붙인다
+        faq = faq_items(text)
+        lds = ld if isinstance(ld, list) else [ld]
+        if faq and not any(x.get("@type") == "FAQPage" for x in lds):
+            lds = lds + [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+            ld = lds
+        llms.append((key, num, title, url, desc))
         page = PAGE.format(
             title=esc(title), seo_title=esc(pm.get("title") or title), desc=html.escape(desc),
             modified_tag=f'\n<meta property="article:modified_time" content="{modified}">' if modified else "", url=url, icon=icon, date=date,
-            ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), ga=ga_id, font=font, style=style,
+            ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), ga=ga_id, font=font, style=style, og_image=OG_IMAGE,
             cat=esc(CATS[key]), num=esc(num), body=render(text),
         )
         out = ROOT / "post" / pid / "index.html"
@@ -216,4 +254,19 @@ for pid, date in built:
     lines.append(f"  <url>\n    <loc>{SITE}/post/{pid}/</loc>\n    <lastmod>{date}</lastmod>\n  </url>")
 lines.append("</urlset>\n")
 sm_path.write_text("\n".join(lines), encoding="utf-8")
-print(f"{len(built)}개 글 페이지와 sitemap.xml 을 만들었습니다.")
+
+# AI 안내 파일(llms.txt): 사이트 소개와 글 목록. 글을 추가하면 함께 갱신된다
+txt = ["# 그로스원랩 (GrowthOneLab)", "",
+       "> 중소기업·1인 대표·소상공인을 위한 성장 컨설팅. 중화권(중국·대만) 진출, B2B 마케팅, 중소기업 AI 전환(AX)을 돕는다.", "",
+       "대표 이옥겸: SK그룹 자회사에서 23년간 전략기획과 글로벌 B2B 마케팅을 맡았고, 글로벌기업 한국지사에서 2년간 영업·사업개발 임원을 지냈다. "
+       "중국 상하이에서 4년, 대만 타이베이에서 6년 주재했다. 대만 정치대 MBA, 상해교통대 EMBA.", "",
+       f"- 홈: {SITE}/", f"- 대표 소개: {SITE}/#founder", f"- 문의: {SITE}/#contact", ""]
+for key in posts:
+    rows = [r for r in llms if r[0] == key]
+    if not rows:
+        continue
+    txt += [f"## {CATS[key]}", ""]
+    txt += [f"- [{t}]({u}): {d}" for _, n, t, u, d in rows]
+    txt.append("")
+(ROOT / "llms.txt").write_text("\n".join(txt), encoding="utf-8")
+print(f"{len(built)}개 글 페이지와 sitemap.xml, llms.txt 를 만들었습니다.")
