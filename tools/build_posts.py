@@ -427,4 +427,22 @@ for key in posts:
     txt += [f"- [{t}]({u}): {d}" for _, n, t, u, d in rows]
     txt.append("")
 (ROOT / "llms.txt").write_text("\n".join(txt), encoding="utf-8", newline="\n")
-print(f"{len(built)}개 글 페이지와 sitemap.xml, llms.txt 를 만들었습니다.")
+# RSS(네이버 서치어드바이저 RSS 제출용): 최신 글이 위로
+from email.utils import format_datetime
+import datetime as _dt
+_pub = {pid: d for pid, d in built}
+_items = sorted(all_posts, key=lambda x: _pub.get(x[3], ""), reverse=True)
+def _rfc(d):
+    y, m, dd = map(int, d.split("-"))
+    return format_datetime(_dt.datetime(y, m, dd, 9, 0, tzinfo=_dt.timezone(_dt.timedelta(hours=9))))
+rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+       "<title>그로스원랩 인사이트</title>", f"<link>{SITE}/</link>",
+       "<description>그로스원랩 이옥겸 대표의 마케팅·차이나 트렌드·AX 도전기·경영 노트</description>", "<language>ko</language>"]
+for key, num, title, pid, desc in _items:
+    u = f"{SITE}/post/{pid}/"
+    rss.append(f"<item><title>{html.escape(title)}</title><link>{u}</link><guid>{u}</guid>"
+               f"<description>{html.escape(desc)}</description><category>{html.escape(CATS[key])}</category>"
+               f"<author>{EMAIL} (이옥겸)</author><pubDate>{_rfc(_pub[pid])}</pubDate></item>")
+rss.append("</channel></rss>\n")
+(ROOT / "rss.xml").write_text("\n".join(rss), encoding="utf-8", newline="\n")
+print(f"{len(built)}개 글 페이지와 sitemap.xml, llms.txt, rss.xml 을 만들었습니다.")
