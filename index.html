@@ -461,7 +461,7 @@ body::before{content:none}
 .proof span::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--g)}
 .hero-act{margin-top:22px}
 .answer{margin:0 0 20px;font-size:clamp(21px,2.3vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.4;color:var(--y)}
-.hero-ph{margin:0}
+.hero-ph{margin:0;align-self:center}
 .hero-ph img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 99%);mask-image:linear-gradient(180deg,#000 70%,transparent 99%)}
 .askbox{border-color:var(--line);background:var(--panel)}
 .ask-top{grid-template-columns:1fr auto}
@@ -510,10 +510,10 @@ body::before{content:none}
         <p class="eyebrow rise d1"><img class="ava" src="/images/founder.webp" alt="" width="44" height="44">중소기업 성장 컨설팅 · 그로스원랩 대표 이옥겸</p>
         <h1 id="h-intro" class="rise d1"><span>죽어라 노력해도<br>매출이 제자린가요?</span><span class="two">오히려 줄었나요?</span></h1>
         <p class="answer rise d2">원인을 진단하고 해결 방안을 찾아드립니다</p>
-        <p class="hero-p rise d2">해결 방안은 회사마다 다릅니다. 국내 판로와 마케팅을 다시 세울 수도 있고, 매주 반복하는 일을 AI로 바꿔(AX) 매출을 늘릴 일에 시간을 돌릴 수도 있습니다. 해외로 나갈 회사는 중국·대만 시장 진출과 바이어 발굴을 함께 준비합니다.</p>
-        <p class="routes rise d2"><a href="#consulting" data-go="consulting">성장 컨설팅 단계</a><a href="/services/ax/">AX 컨설팅</a><a href="/services/china/">중국 진출</a><a href="/services/taiwan/">대만 진출</a></p>
+        <p class="hero-p rise d2">해결 방안은 회사마다 다릅니다. 국내 판로와 마케팅을 다시 세울 수도 있고, 매주 반복하는 일을 AI로 바꿔(AX) 매출을 늘릴 일에 시간을 돌릴 수도 있습니다. 해외로 나갈 회사는 중화권을 비롯한 글로벌 시장 진출과 바이어 발굴을 함께 준비합니다.</p>
+        <p class="routes rise d2"><a href="#consulting" data-go="consulting">성장 컨설팅 단계</a><a href="/services/ax/">AX 컨설팅</a><a href="/services/china/">중화권 진출</a><a href="#s5" data-go="s5">글로벌 진출</a></p>
         <p class="hero-p cred rise d3">SK그룹 자회사에서 23년 동안 전략기획과 글로벌 B2B 마케팅을 맡았고, 상하이에서 4년, 타이베이에서 6년 주재했습니다. 대만 지사장으로 일하는 동안 지사 매출이 약 10억 원에서 약 200억 원이 됐습니다.</p>
-          <p class="proof rise d3"><b>강의·멘토링</b><span>중소벤처기업진흥공단 해외파견자 교육(12월)</span><span>연세대 「모두의 창업」 책임멘토</span><span>공공 일자리 사업 AI·마케팅 강의 20여 회</span></p>
+          <p class="proof rise d3"><b>강의·멘토링</b><span>중소벤처기업진흥공단 해외파견자 교육(12월)</span><span>「모두의 창업」 책임멘토·2라운드 창업 코칭</span><span>공공 일자리 사업 AI·마케팅 강의 20여 회</span></p>
         <div class="hero-act rise d3"><a class="btn" href="#contact" data-go="contact">상담 신청</a><a class="btn line" href="#founder" data-go="founder">대표 이력 보기</a></div>
       </div>
       <figure class="hero-ph rise d2"><img src="/images/founder.webp" alt="그로스원랩 대표 이옥겸" width="455" height="585"></figure>
@@ -584,7 +584,7 @@ body::before{content:none}
       <div class="facts rise d4">
         <div class="fact"><h3>기관 강의·멘토링</h3><ul>
           <li>중소벤처기업진흥공단 해외파견 예정자 교육<small>국가별 현지 문화와 상거래 습관, 2026년 12월</small></li>
-          <li>2026 모두의 창업 책임멘토<small>연세대 미래캠퍼스, 창업팀 3곳</small></li>
+          <li>2026 모두의 창업 책임멘토<small>1라운드 연세대 미래캠퍼스 창업팀 3곳, 2라운드 멘토링으로 창업 코칭 중</small></li>
           <li>중국 기업 문화 이해 강의<small>중국계 반도체 기업 한국 법인 임직원 대상</small></li></ul></div>
         <div class="fact"><h3>AI·마케팅 교육 2025~2026</h3><ul>
           <li>공공 일자리 사업 강의<small>20여 회, 약 70시간</small></li>
@@ -800,7 +800,7 @@ body::before{content:none}
 
   /* 말로 찾기 */
   var KW={
-    s5:['해외','수출','중국','미국','일본','베트남','동남아','바이어','글로벌','현지'],
+    s5:['해외','수출','진출','중국','대만','타이완','중화권','홍콩','미국','일본','베트남','동남아','싱가포르','유럽','바이어','글로벌','현지'],
     s4:['신규','신사업','새 사업','새로운 사업','아이템','새 제품','신제품','더 클 데','한계','포화'],
     s3:['투자','설비','공장','안정','확장','시설','증설'],
     s2:['직원','인건비','월급','팀','채용','사람을','뽑'],
