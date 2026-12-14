@@ -312,6 +312,7 @@ h1.pt{font-size:clamp(30px,3.8vw,46px);line-height:1.3;letter-spacing:-.04em;fon
 .posts button:hover{padding-left:6px}
 .posts button:hover b{color:var(--y)}
 .posts button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.posts a[data-post]{padding:13px 0;color:inherit}
 .reader{max-width:720px;margin:0 auto 40px}
 .r-lab{color:var(--g);font-weight:800;font-size:15px;margin:0 0 10px}
 .r-body{font-size:17.5px;line-height:1.9;color:#DCE2EC}
@@ -641,7 +642,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   var POSTS={ax:[["1편", "첫 미팅 전날, 공개 자료로 회사 진단판을 만들다", "a01"], ["2편", "한 화면에 한 메시지, 미팅 보드를 AI로 만든 이유", "a02"], ["3편", "예상 질문표를 먼저 만들고 미팅에 들어간다", "a03"], ["4편", "칭찬으로 열고 질문으로 닫는 미팅 덱", "a04"], ["5편", "정부지원금 점검표를 대시보드로 바꾸다", "a05"], ["6편", "코딩 한 줄 없이, 말로 홈페이지를 다시 만들다", "a06"], ["7편", "녹음 한 번으로 홍보 영상 두 개를 만들다", "a07"], ["8편", "어디서 열어도 같은 클로드 코드, 흩어진 AI 작업을 한 금고에 모으다", "a08"], ["9편", "AI가 대신 달아 주지 않는 자물쇠, GitHub 2단계 인증 5분", "a09"], ["10편", "멀쩡하던 AI 봇이 멈췄다 — 미니 PC에 헤르메스를 연결한 날", "a10"], ["11편", "Claude 크롬 확장 프로그램이 연결되지 않을 때, 원인과 해결 방법", "a11"], ["12편", "혼자서는 못 하던 영상 편집, Claude와 함께 빠진 15분을 살리다", "a12"], ["13편", "책 한 권 펴고 1시간, 홈페이지 글 한 편이 일곱 채널 원고가 되기까지", "a13"]],mkt:[["1편", "매출이 안 오를 때 가장 먼저 볼 곳은 어디일까?", "m01"], ["2편", "왜 고객이 경쟁사도 아닌 곳으로 가는가?", "m02"], ["3편", "관심은 많은데 왜 주문이 없는가?", "m03"], ["4편", "결정하는 사람이 따로 있을 때", "m04"], ["5편", "우리 경쟁자를 잘못 세고 있지 않은가?", "m05"], ["6편", "싸게 줬는데 왜 고맙다는 말이 없는가?", "m06"], ["7편", "한 번 사고 다시 안 오는 이유", "m07"], ["8편", "소개가 끊기는 회사의 공통점", "m08"], ["9편", "고객에게 물었는데 왜 틀렸나?", "m09"], ["10편", "고객의 진짜 불편을 찾는 법", "m10"]],cn:[["1편", "중국 공산당은 기업 하는 데 얼마나 영향을 주나요?", "c01"], ["2편", "요즘 중국 경제, 정말 꺾였나요?", "c02"], ["3편", "인구가 줄면 중국 시장도 줄어드나요?", "c03"], ["4편", "중국 현지 출장, 처음 가면 무엇부터 챙겨야 하나요?", "c04"], ["5편", "중국 바이어 접대, 술자리는 꼭 따라가야 하나요?", "c05"], ["6편", "협상 자리에서 체면은 어떻게 챙겨 줘야 하나요?", "c06"], ["7편", "알리페이·위챗페이 없이 중국에서 장사가 되나요?", "c07"], ["8편", "중국에 들어간 한국 기업들은 왜 고전했나요?", "c08"], ["9편", "중국 소비자는 어디서 정보를 찾나요?", "c09"], ["10편", "테무·알리는 한국 중소기업에 위협인가요, 기회인가요?", "c10"], ["11편", "중국 거래처에 물건을 보냈는데 돈을 못 받으면 어떡하나요?", "c11"]],biz:[["1편", "사업 3년이 안 된 법인 대표님, 주식 평가 방식이 바뀌기 전에 할 일", "b01"], ["2편", "자본금 100만 원 법인, 바보 같은 선택일까 똑똑한 선택일까", "b02"], ["3편", "권태사회란 무엇이고, 바쁜 대표는 어떻게 벗어날까 (트렌드 코리아 2027 읽기 ①)", "b03"]]};
   var COL={mkt:'마케팅 대표 질문 100',cn:'차이나 트렌드 100',ax:'AX 도전기 100',biz:'경영 노트 100'};
   /* 목록은 최신 글(번호가 큰 글)부터 위에 보이고, 준비 중인 글은 맨 아래에 둔다 */
-  function li(key){var pub=[],soon=[];POSTS[key].forEach(function(p,n){if(!(p[2]&&MD[p[2]]))soon.push('<li class="soon"><div><small>'+p[0]+' · 준비 중</small><b>'+p[1]+'</b></div></li>');else pub.unshift('<li><button type="button" data-post="'+key+':'+n+'"><small>'+p[0]+'</small><b>'+p[1]+'</b></button></li>');});return pub.concat(soon).join('');}
+  function li(key){var pub=[],soon=[];POSTS[key].forEach(function(p,n){if(!(p[2]&&MD[p[2]]))soon.push('<li class="soon"><div><small>'+p[0]+' · 준비 중</small><b>'+p[1]+'</b></div></li>');else pub.unshift('<li><a href="/post/'+p[2]+'/" data-post="'+key+':'+n+'"><small>'+p[0]+'</small><b>'+p[1]+'</b></a></li>');});return pub.concat(soon).join('');}
   document.getElementById('p-mkt').innerHTML=li('mkt');
   document.getElementById('p-cn').innerHTML=li('cn');
   document.getElementById('p-ax').innerHTML=li('ax');
@@ -691,7 +692,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   var BYID={};
   Object.keys(POSTS).forEach(function(key){POSTS[key].forEach(function(p,n){if(p[2]&&MD[p[2]])BYID[p[2]]=[key,n];});});
   document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-post]'); if(!b) return;
+    var b=e.target.closest('[data-post]'); if(!b) return; e.preventDefault();
     var k=b.dataset.post.split(':'),p=POSTS[k[0]][+k[1]];
     if(p[2]&&BYID[p[2]]){route(p[2],null,true);}
     else{openPost(k[0],+k[1]);show('post');}
