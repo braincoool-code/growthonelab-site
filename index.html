@@ -10,6 +10,11 @@
      구글 태그는 페이지를 열 때 조회를 스스로 한 번 보낸다. 그 조회가 글 주소(/post/글ID)로 남도록, 태그가 켜지기 전에 주소를 먼저 정해 둔다 -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.GA_ID='G-NKFCF49B09';(function(id){if(id==='G-XXXXXXXXXX'||!/^G-[A-Z0-9]{6,}$/.test(id))return;var h='';try{h=location.hash.slice(1);}catch(e){}var path=/^[a-z]\d{2}$/.test(h)?'/post/'+h:((h&&h!=='intro'&&h!=='post')?'/'+h:'/');gtag('set',{page_location:location.origin+path+location.search});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);})(window.GA_ID);</script>
 <link rel="canonical" href="https://growthonelab.com/">
+<link rel="alternate" hreflang="ko" href="https://growthonelab.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://growthonelab.com/zh-cn/">
+<link rel="alternate" hreflang="zh-TW" href="https://growthonelab.com/zh-tw/">
+<link rel="alternate" hreflang="zh-HK" href="https://growthonelab.com/zh-hk/">
+<link rel="alternate" hreflang="x-default" href="https://growthonelab.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%230B1220'/%3E%3Cpath d='M5 22L10 17L14 20L20 15V6L16.5 9.5' fill='none' stroke='%23E6FF3F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="그로스원랩">
@@ -362,6 +367,35 @@ footer .flinks{margin-top:12px;flex-direction:column;gap:6px;line-height:1.8}
 .rel .posts li{display:block}
 footer .flinks nav a{display:inline!important;padding:0!important;margin:0 3px!important;font-size:13px!important;background:none!important}
 
+/* 그로스원랩이 가는 길 · 한·중 B2B 매칭 플랫폼(준비 중) */
+.top .lang{font-size:14px;font-weight:700;color:var(--sub);text-decoration:none;padding:6px 11px;border:1px solid var(--line2);border-radius:8px;margin-right:-18px;white-space:nowrap}
+.top .lang:hover{color:var(--text);border-color:var(--sub)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.steps li{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px 24px 22px;margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.steps li.next{border:1px dashed rgba(230,255,63,.45);background:linear-gradient(160deg,rgba(230,255,63,.06),transparent 60%)}
+.steps .no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);font-weight:800;font-size:15px;color:var(--y);margin-bottom:14px}
+.steps h3{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.steps p{margin:0 0 14px;color:var(--sub);font-size:15px;line-height:1.65}
+.badge{margin-top:auto;display:inline-block;font-size:13px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--sub);line-height:1.5}
+.badge.now{color:var(--g);border-color:rgba(60,240,160,.45)}
+.badge.soon{color:var(--y);border-color:rgba(230,255,63,.5)}
+.road .sec-h{display:block}
+.road .sec-h p{margin-top:8px;max-width:780px}
+.road .cta{margin-top:24px}
+.r-body .steps{grid-template-columns:1fr;padding-left:0;margin:0 0 18px}
+.r-body .steps p{font-size:16px}
+.p-act{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:10px;border:1px solid var(--line2);background:transparent;color:var(--sub);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.reg[hidden]{display:none}
+.reg .agree{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.reg-out{display:none;margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
+.reg-out p{margin:0 0 10px;font-size:14.5px;color:var(--y);font-weight:700;line-height:1.6}
+.reg-out pre{white-space:pre-wrap;word-break:break-all;margin:0 0 12px;font:inherit;font-size:14.5px;line-height:1.7;color:var(--sub)}
+.reg-out .row{display:flex;gap:8px;flex-wrap:wrap}
+.reg-out .btn{width:auto;padding:10px 16px;font-size:14px}
+
 /* 등장 */
 .page.on .rise{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
 .page.on .d1{animation-delay:.05s}.page.on .d2{animation-delay:.2s}.page.on .d3{animation-delay:.35s}.page.on .d4{animation-delay:.5s}
@@ -395,6 +429,8 @@ footer .flinks nav a{display:inline!important;padding:0!important;margin:0 3px!i
   .ask-top h2{grid-area:h}.guide{grid-area:g}.mic{grid-area:m;width:60px;height:60px}
   .ask-in .btn{padding:10px 14px}
   .cta{padding:26px 24px}
+  .steps{grid-template-columns:1fr}
+  .top .lang{margin-right:0;padding:5px 9px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -414,6 +450,7 @@ footer .flinks nav a{display:inline!important;padding:0!important;margin:0 3px!i
     <a href="#founder" data-go="founder">대표</a>
     <a href="#insights" data-go="insights">인사이트</a>
   </nav>
+  <a class="lang" href="/zh-cn/" hreflang="zh-CN" lang="zh-CN" title="中文 · 简体 / 繁體">中文</a>
   <a class="btn" href="#contact" data-go="contact">문의</a>
 </div></header>
 
@@ -466,6 +503,17 @@ footer .flinks nav a{display:inline!important;padding:0!important;margin:0 3px!i
     <div class="sec-h"><h2>지금 내 상황은?</h2><p>가장 가까운 상황을 고르면 맞는 단계를 보여 드립니다.</p></div>
     <div class="rail r5 swipe" id="situ"></div>
     <div class="cta"><div><strong>어디서부터 시작할지 같이 정해 보세요</strong><span>지금 상황을 들려주시면 맞는 단계를 말씀드립니다.</span></div><a class="btn" href="#contact" data-go="contact">상담 신청</a></div>
+  </div></div>
+
+  <!-- 그로스원랩이 가는 길: ①② 지금 상담으로 진행, ③ 매칭 플랫폼은 준비 중(표현 기준: 사업계획서 최종본 2026-12) -->
+  <div class="road"><div class="wrap">
+    <div class="sec-h"><h2>그로스원랩이 가는 길</h2><p>지금은 매출 컨설팅으로 회사를 돕고, 다음으로 한국과 중화권 기업이 AI 답변에서 서로를 찾고 계약까지 가도록 잇는 플랫폼을 준비하고 있습니다.</p></div>
+    <ol class="steps">
+      <li><span class="no">1</span><h3>GEO 진단</h3><p>중국 AI 답변에 우리 회사가 어떻게 보이는지, 아예 보이지 않는지 확인합니다.</p><span class="badge now">상담으로 진행</span></li>
+      <li><span class="no">2</span><h3>GEO 준비 (AX 컨설팅)</h3><p>중화권에서 검색되는 중국어 홈페이지와 GEO(생성형 검색 최적화), 바이어 응대 자동화를 갖춥니다.</p><span class="badge now">상담으로 진행</span></li>
+      <li class="next"><span class="no">3</span><h3>한·중 기업 매칭</h3><p>기업 데이터와 AI로 거래 가능성이 높은 상대를 근거와 함께 추천하고, 현지 확인과 계약까지 잇습니다.</p><span class="badge soon">준비 중 · 사전 등록</span></li>
+    </ol>
+    <div class="cta"><div><strong>한·중 B2B 매칭 플랫폼을 준비하고 있습니다</strong><span>2027년 하반기 공개가 목표입니다. 사전 등록하시면 공개 소식을 먼저 알려 드립니다.</span></div><a class="btn" href="/platform/">플랫폼 사전 등록</a></div>
   </div></div>
   <div class="ticker" aria-hidden="true"><div>
     <span>매출이 멈춘 원인 진단</span><span>바꿀 과제와 순서</span><span>맡을 사람</span><span>내부 회의 동행</span><span>성장 로드맵</span><span>신규 아이템 검증</span><span>해외 바이어 발굴</span><span>정기 경영 점검</span>
@@ -564,7 +612,7 @@ footer .flinks nav a{display:inline!important;padding:0!important;margin:0 3px!i
 </div></section>
 </main>
 
-<footer><div class="wrap"><span>그로스원랩 GrowthOneLab | 대표 이옥겸</span><span><a href="mailto:founder@growthonelab.com">founder@growthonelab.com</a> | <a href="tel:050-6683-1027">050-6683-1027</a> | <a href="https://talk.naver.com/W6LMFLM" target="_blank" rel="noopener">네이버 톡톡</a></span></div><div class="wrap flinks"><nav aria-label="회사 안내"><a href="/about/">대표 소개</a> · <a href="/services/china/">중국 진출 컨설팅</a> · <a href="/services/taiwan/">대만 진출 컨설팅</a> · <a href="/services/ax/">중소기업 AI 전환(AX)</a> · <a href="/faq/">자주 묻는 질문</a> · <a href="/insights/">전체 글</a></nav><nav aria-label="공식 채널">공식 채널: <a href="https://blog.naver.com/growthonelab" target="_blank" rel="me noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@GrowthOneLab" target="_blank" rel="me noopener">유튜브</a> · <a href="https://www.instagram.com/growthonelab/" target="_blank" rel="me noopener">인스타그램</a> · <a href="https://www.threads.com/@growthonelab" target="_blank" rel="me noopener">스레드</a> · <a href="https://www.tiktok.com/@growthonelab" target="_blank" rel="me noopener">틱톡</a> · <a href="https://x.com/braincoool" target="_blank" rel="me noopener">X</a> · <a href="https://www.linkedin.com/in/okkyum-lee-global-strategy/" target="_blank" rel="me noopener">링크드인(대표)</a></nav></div></footer>
+<footer><div class="wrap"><span>그로스원랩 GrowthOneLab | 대표 이옥겸</span><span><a href="mailto:founder@growthonelab.com">founder@growthonelab.com</a> | <a href="tel:050-6683-1027">050-6683-1027</a> | <a href="https://talk.naver.com/W6LMFLM" target="_blank" rel="noopener">네이버 톡톡</a></span></div><div class="wrap flinks"><nav aria-label="회사 안내"><a href="/about/">대표 소개</a> · <a href="/services/china/">중국 진출 컨설팅</a> · <a href="/services/taiwan/">대만 진출 컨설팅</a> · <a href="/services/ax/">중소기업 AI 전환(AX)</a> · <a href="/platform/">한·중 B2B 매칭 플랫폼(준비 중)</a> · <a href="/faq/">자주 묻는 질문</a> · <a href="/insights/">전체 글</a></nav><nav aria-label="중국어 안내">中文: <a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文（台灣）</a> · <a href="/zh-hk/" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a></nav><nav aria-label="공식 채널">공식 채널: <a href="https://blog.naver.com/growthonelab" target="_blank" rel="me noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@GrowthOneLab" target="_blank" rel="me noopener">유튜브</a> · <a href="https://www.instagram.com/growthonelab/" target="_blank" rel="me noopener">인스타그램</a> · <a href="https://www.threads.com/@growthonelab" target="_blank" rel="me noopener">스레드</a> · <a href="https://www.tiktok.com/@growthonelab" target="_blank" rel="me noopener">틱톡</a> · <a href="https://x.com/braincoool" target="_blank" rel="me noopener">X</a> · <a href="https://www.linkedin.com/in/okkyum-lee-global-strategy/" target="_blank" rel="me noopener">링크드인(대표)</a></nav></div></footer>
 
 <script>
 (function(){

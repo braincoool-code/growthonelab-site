@@ -1,7 +1,8 @@
 """index.html 안의 인사이트 글(MD, POSTS)로 글마다 고유 주소 페이지를 만든다.
 
-결과: post/<글ID>/index.html, sitemap.xml
-글을 추가하거나 고친 뒤 저장소 맨 위에서 `python3 tools/build_posts.py` 를 실행한다.
+결과: post/<글ID>/index.html, 안내 페이지(tools/pages/*.md, *.html), 중국어 안내 페이지(/zh-cn/, /zh-tw/, /zh-hk/ ← tools/zh_pages.py),
+      insights/, sitemap.xml, llms.txt, rss.xml
+글을 추가하거나 고친 뒤 저장소 맨 위에서 `python3 tools/build_posts.py` 를 실행한다(파이썬 3.10 이상).
 """
 import html
 import json
@@ -144,7 +145,10 @@ CH_FOUNDER = [("링크드인", "https://www.linkedin.com/in/okkyum-lee-global-st
 BOOKS = [("은퇴 이후의 삶이 더 흥미로웠다", "https://product.kyobobook.co.kr/detail/S000220209471"),
          ("다산에게 배우는 인생 변화 21가지 지혜", "https://braincool.upaper.kr/content/1205787")]
 FIXED = [("대표 소개", "/about/"), ("중국 진출 컨설팅", "/services/china/"), ("대만 진출 컨설팅", "/services/taiwan/"),
-         ("중소기업 AI 전환(AX)", "/services/ax/"), ("자주 묻는 질문", "/faq/"), ("전체 글", "/insights/")]
+         ("중소기업 AI 전환(AX)", "/services/ax/"), ("한·중 B2B 매칭 플랫폼(준비 중)", "/platform/"),
+         ("자주 묻는 질문", "/faq/"), ("전체 글", "/insights/")]
+# 중국어 안내 페이지(tools/zh_pages.py 가 만든다): (주소, hreflang, 표시 이름)
+ZH = [("/zh-cn/", "zh-CN", "简体中文"), ("/zh-tw/", "zh-TW", "繁體中文（台灣）"), ("/zh-hk/", "zh-HK", "繁體中文（香港）")]
 SERIES_PAGE = {"cn": ("중국 진출 컨설팅", "/services/china/"), "ax": ("중소기업 AI 전환(AX)", "/services/ax/")}
 ORG_REF = {"@type": "ProfessionalService", "@id": ORG_ID, "name": "그로스원랩", "url": f"{SITE}/"}
 FOUNDER_REF = {"@type": "Person", "@id": FOUNDER_ID, "name": "이옥겸", "url": f"{SITE}/about/"}
@@ -170,9 +174,11 @@ def inline(t):
 def footer_html():
     fixed = " · ".join(f'<a href="{u}">{n}</a>' for n, u in FIXED)
     ch = " · ".join(f'<a href="{u}" target="_blank" rel="me noopener">{n}</a>' for n, u in CH_ORG + [("X", CH_FOUNDER[1][1]), ("링크드인(대표)", CH_FOUNDER[0][1])])
+    zh = " · ".join(f'<a href="{u}" hreflang="{h}" lang="{h}">{n}</a>' for u, h, n in ZH)
     return ('<footer><div class="wrap"><span>그로스원랩 GrowthOneLab | 대표 이옥겸</span>'
             f'<span><a href="mailto:{EMAIL}">{EMAIL}</a> | <a href="tel:{TEL}">{TEL}</a> | <a href="{TALK}" target="_blank" rel="noopener">네이버 톡톡</a></span></div>'
-            f'<div class="wrap flinks"><nav aria-label="회사 안내">{fixed}</nav><nav aria-label="공식 채널">공식 채널: {ch}</nav></div></footer>')
+            f'<div class="wrap flinks"><nav aria-label="회사 안내">{fixed}</nav><nav aria-label="중국어 안내">中文: {zh}</nav>'
+            f'<nav aria-label="공식 채널">공식 채널: {ch}</nav></div></footer>')
 
 
 def faq_items(text):
@@ -242,6 +248,7 @@ PAGE = """<!DOCTYPE html>
     <a href="/about/">대표</a>
     <a href="/#insights">인사이트</a>
   </nav>
+  <a class="lang" href="/zh-cn/" hreflang="zh-CN" lang="zh-CN" title="中文 · 简体 / 繁體">中文</a>
   <a class="btn" href="/#contact">문의</a>
 </div></header>
 <main>
@@ -328,7 +335,10 @@ FIXED_PAGE = (PAGE.replace('<meta property="og:type" content="article">', '<meta
               .replace('<a class="back" href="/#insights">', '<a class="back" href="/">').replace('인사이트로 돌아가기', '처음으로'))
 fixed_built = []
 title_of = {p: (k, n, t) for k, items in posts.items() for n, t, p in items if p}
-for f in sorted((ROOT / "tools" / "pages").glob("*.md")) if (ROOT / "tools" / "pages").exists() else []:
+# .md 는 마크다운으로 바꾸고, .html(폼처럼 마크다운으로 못 쓰는 페이지)은 본문을 그대로 넣는다.
+# .html 의 자주 묻는 질문은 첫 줄 정보의 "faq": [[질문, 답], ...] 로 받는다(본문에 보이는 문답과 같게 쓴다)
+_pages_dir = ROOT / "tools" / "pages"
+for f in (sorted(_pages_dir.glob("*.md")) + sorted(_pages_dir.glob("*.html"))) if _pages_dir.exists() else []:
     raw = f.read_text(encoding="utf-8")
     head, body = raw.split("\n", 1)
     meta = json.loads(head)
@@ -357,7 +367,8 @@ for f in sorted((ROOT / "tools" / "pages").glob("*.md")) if (ROOT / "tools" / "p
     else:
         main = [{"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": meta["title"], "description": meta["description"],
                  "dateModified": TODAY, "about": {"@id": ORG_ID}}]
-    faq = faq_items(body)
+    is_html = f.suffix == ".html"
+    faq = [tuple(x) for x in meta.get("faq", [])] if is_html else faq_items(body)
     if faq:
         main.append({"@context": "https://schema.org", "@type": "FAQPage", "url": url, "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
@@ -366,7 +377,7 @@ for f in sorted((ROOT / "tools" / "pages").glob("*.md")) if (ROOT / "tools" / "p
         title=esc(meta["title"]), seo_title=esc(meta.get("seo_title") or meta["title"]), desc=html.escape(meta["description"]),
         modified=TODAY, url=url, icon=icon, date=TODAY, ld=json.dumps(main, ensure_ascii=False).replace("</", "<\\/"),
         ga=ga_id, font=font, style=style, og_image=OG_IMAGE, cat="그로스원랩", num=esc(meta.get("label", "안내")),
-        body=render(body), footer=footer_html(), related=rel_html)
+        body=body if is_html else render(body), footer=footer_html(), related=rel_html)
     out = ROOT / meta["path"].strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8", newline="\n")
@@ -397,9 +408,13 @@ ins_page = FIXED_PAGE.format(
 (ROOT / "insights" / "index.html").write_text(ins_page, encoding="utf-8", newline="\n")
 fixed_built.append(("/insights/", "인사이트 전체 글", "시리즈별 전체 글 목록"))
 
+# 중국어 안내 페이지 3개(/zh-cn/, /zh-tw/, /zh-hk/): 문구와 틀은 tools/zh_pages.py 에 있다
+import zh_pages
+zh_built = zh_pages.build(ROOT, SITE, ga_id, icon, EMAIL, ORG_ID)
+
 lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
          f"  <url>\n    <loc>{SITE}/</loc>\n    <lastmod>{max(d for _, d in built)}</lastmod>\n  </url>"]
-for pth, _, _ in fixed_built:
+for pth, _, _ in fixed_built + zh_built:
     lines.append(f"  <url>\n    <loc>{SITE}{pth}</loc>\n    <lastmod>{TODAY}</lastmod>\n  </url>")
 for pid, date in built:
     lines.append(f"  <url>\n    <loc>{SITE}/post/{pid}/</loc>\n    <lastmod>{date}</lastmod>\n  </url>")
@@ -411,6 +426,9 @@ txt = ["# 그로스원랩 (GrowthOneLab)", "",
        "> 중소기업·1인 대표·소상공인을 위한 성장 컨설팅. 중화권(중국·대만) 진출, B2B 마케팅, 중소기업 AI 전환(AX)을 돕는다.", "",
        "대표 이옥겸: SK그룹 자회사에서 23년간 전략기획과 글로벌 B2B 마케팅을 맡았고, 글로벌기업 한국지사에서 2년간 영업·사업개발 임원을 지냈다. "
        "중국 상하이에서 4년, 대만 타이베이에서 6년 주재했다. 대만 정치대 MBA, 상해교통대 EMBA.", "",
+       "준비 중인 사업: 한국 수출 중소기업과 중화권(중국·홍콩·마카오·대만) 구매기업을 기업 데이터와 AI로 잇는 "
+       "양방향 B2B 매칭 플랫폼을 준비하고 있다. 2027년 하반기 공개가 목표이며 아직 운영하지 않는다(지금은 사전 등록만 받는다). "
+       f"자세한 내용: {SITE}/platform/", "",
        f"- 홈: {SITE}/", f"- 문의: {SITE}/#contact", "",
        "## 회사 공식 정보", "",
        "- 회사명: 그로스원랩 (GrowthOneLab), 대표 이옥겸 (Okkyum Lee)",
@@ -418,7 +436,8 @@ txt = ["# 그로스원랩 (GrowthOneLab)", "",
        "- 회사 공식 채널: " + ", ".join(f"{n} {u}" for n, u in CH_ORG),
        "- 대표 채널: " + ", ".join(f"{n} {u}" for n, u in CH_FOUNDER),
        "- 저서: " + ", ".join(f"{b} {u}" for b, u in BOOKS), "",
-       "## 안내 페이지", ""] + [f"- [{t}]({SITE}{p}): {d}" for p, t, d in fixed_built] + [""]
+       "## 안내 페이지", ""] + [f"- [{t}]({SITE}{p}): {d}" for p, t, d in fixed_built] + [""] + \
+      ["## 중국어 안내 페이지 (中文)", ""] + [f"- [{t}]({SITE}{p}): {d}" for p, t, d in zh_built] + [""]
 for key in posts:
     rows = [r for r in llms if r[0] == key]
     if not rows:
