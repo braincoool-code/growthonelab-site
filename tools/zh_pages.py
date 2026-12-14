@@ -61,9 +61,9 @@ L["zh-cn"] = dict(
     industries=["纺织·面料", "材料·零部件·设备", "食品", "化妆品·日用品", "其他"],
     partners=["韩国供应商·制造商", "韩国经销商·进口商", "进入韩国市场的合作伙伴", "其他"],
     hidden="中国企业 (/zh-cn/)", subject="[平台预先登记] 中国企业 (zh-cn)",
-    submit="发送登记邮件",
+    submit="提交登记", sending="正在提交…", ok_msg="登记成功。平台上线时，我们会第一时间通知您。",
     agree="您填写的联系方式仅用于平台上线通知与登记确认。",
-    out_msg="已为您打开邮件程序，请在邮件程序中点击“发送”完成登记。若邮件程序没有打开，请复制以下内容，发送至 founder@growthonelab.com。",
+    out_msg="提交没有成功。请复制以下内容发送至 founder@growthonelab.com，或用邮件程序发送。",
     copy="复制内容", copied="已复制", mail_btn="用邮件程序发送",
     faq_h="常见问题",
     faq=[("平台什么时候上线？", "预计2027年下半年上线。确定日期后，将优先通知已预先登记的企业。"),
@@ -119,9 +119,9 @@ L["zh-tw"] = dict(
     industries=["紡織・布料", "材料・零組件・設備", "食品", "美妝・生活用品", "其他"],
     partners=["韓國供應商・製造商", "韓國經銷商・進口商", "進入韓國市場的合作夥伴", "其他"],
     hidden="台灣企業 (/zh-tw/)", subject="[平台預先登記] 台灣企業 (zh-tw)",
-    submit="寄出登記郵件",
+    submit="送出登記", sending="傳送中…", ok_msg="登記完成。平台上線時，我們會優先通知您。",
     agree="您填寫的聯絡方式僅用於平台上線通知與登記確認。",
-    out_msg="已為您開啟郵件程式，請在郵件程式中按下「傳送」完成登記。若郵件程式沒有開啟，請複製以下內容，寄至 founder@growthonelab.com。",
+    out_msg="送出沒有成功。請複製以下內容寄至 founder@growthonelab.com，或用郵件程式寄出。",
     copy="複製內容", copied="已複製", mail_btn="用郵件程式寄出",
     faq_h="常見問題",
     faq=[("平台什麼時候上線？", "預計2027年下半年上線。確定日期後，將優先通知已預先登記的企業。"),
@@ -177,9 +177,9 @@ L["zh-hk"] = dict(
     industries=["紡織・面料", "物料・零部件・設備", "食品", "化妝品・日用品", "其他"],
     partners=["韓國供應商・製造商", "韓國分銷商・進口商", "進軍韓國市場的合作伙伴", "其他"],
     hidden="港澳企業 (/zh-hk/)", subject="[平台預先登記] 港澳企業 (zh-hk)",
-    submit="發送登記電郵",
+    submit="提交登記", sending="傳送中…", ok_msg="登記完成。平台推出時，我們會優先通知閣下。",
     agree="閣下填寫的聯絡方法只會用於平台推出通知及登記確認。",
-    out_msg="已為閣下開啟電郵程式，請在電郵程式中按「傳送」完成登記。如電郵程式沒有開啟，請複製以下內容，發送至 founder@growthonelab.com。",
+    out_msg="提交未能完成。請複製以下內容發送至 founder@growthonelab.com，或用電郵程式發送。",
     copy="複製內容", copied="已複製", mail_btn="用電郵程式發送",
     faq_h="常見問題",
     faq=[("平台何時推出？", "預計2027年下半年推出。確定日期後，將優先通知已預先登記的企業。"),
@@ -243,6 +243,7 @@ input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px
 input:focus,select:focus{outline:none;border-color:var(--y)}
 form>.btn{width:100%;padding:15px;font-size:16px}
 .agree{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .reg-out{display:none;margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
 .reg-out p{margin:0 0 10px;font-size:14.5px;color:var(--y);font-weight:700;line-height:1.7}
 .reg-out pre{white-space:pre-wrap;word-break:break-all;margin:0 0 12px;font:inherit;font-size:14.5px;line-height:1.7;color:var(--sub)}
@@ -271,15 +272,27 @@ footer a{color:inherit;text-underline-offset:3px}
 
 JS = """
 (function(){
+  /* 구글 시트로 바로 등록(INQ). 주소가 비었거나 실패하면 내용 복사·메일로 안내 */
+  var INQ='https://script.google.com/macros/s/AKfycbyqXKN0HY2-BnDwvt_2lkpMMW-WcjMgPAL-wtRM4J93CALi9bXb3HUkdMlbwwkykhS4/exec';
+  var MAP={page:'구분',company:'회사명',industry:'업종',partner:'찾는 파트너',contact:'연락처'};
+  var us='';try{us=new URLSearchParams(location.search).get('utm_source')||'';}catch(e){}
   var forms=document.querySelectorAll('form.reg');
   for(var k=0;k<forms.length;k++)forms[k].addEventListener('submit',function(e){
     e.preventDefault();
-    var f=this,lines=[],els=f.querySelectorAll('input,select');
-    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name)continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));}
+    var f=this,lines=[],fd=new URLSearchParams(),els=f.querySelectorAll('input,select'),btn=f.querySelector('button[type=submit]');
+    if(f.botcheck&&f.botcheck.value)return;
+    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name||el.name==='botcheck')continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));if(el.value)fd.append(MAP[el.name]||el.name,el.value);}
+    fd.set('구분','중화권 사전 등록 · '+(fd.get('구분')||''));fd.set('페이지',location.pathname);if(us)fd.set('utm_source',us);
     var body=lines.join('\\n'),mail='mailto:founder@growthonelab.com?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(body);
-    var out=f.querySelector('.reg-out');out.querySelector('pre').textContent=body;out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';
-    try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}
-    location.href=mail;
+    var out=f.querySelector('.reg-out'),msg=out.querySelector('p'),failMsg=msg.getAttribute('data-fail')||msg.textContent;msg.setAttribute('data-fail',failMsg);
+    function fallback(){msg.textContent=failMsg;out.querySelector('pre').textContent=body;out.querySelector('pre').style.display='';out.querySelector('.row').style.display='';out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';}
+    if(!INQ){fallback();try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}location.href=mail;return;}
+    if(btn.disabled)return;var label=btn.textContent;btn.disabled=true;btn.textContent=f.getAttribute('data-sending');out.style.display='none';
+    fetch(INQ,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.ok)throw new Error('not ok');
+      msg.textContent=f.getAttribute('data-ok');out.querySelector('pre').style.display='none';out.querySelector('.row').style.display='none';out.style.display='block';f.reset();
+      try{gtag('event','generate_lead',{method:'platform_preregister_sheet',side:f.getAttribute('data-side')});}catch(err){}
+    }).catch(function(){fallback();try{gtag('event','lead_form_error',{form:'zh'});}catch(err){}}).then(function(){btn.disabled=false;btn.textContent=label;});
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]');if(!b)return;
@@ -349,7 +362,8 @@ $icon
 <section class="sec" id="register"><div class="wrap">
   <h2>$reg_h</h2>
   <p>$reg_intro</p>
-  <form class="reg" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="$subject" data-side="$code">
+  <form class="reg" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="$subject" data-side="$code" data-ok="$ok_msg" data-sending="$sending">
+    <div class="hp" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off"></div>
     <input type="hidden" name="page" value="$hidden">
     <div class="f"><label for="r-c">$f_company</label><input id="r-c" name="company" autocomplete="organization" required></div>
     <div class="f"><label for="r-i">$f_industry</label><select id="r-i" name="industry" required><option value="">$choose</option>$industries</select></div>
@@ -418,7 +432,7 @@ def build(root, site, ga_id, icon, email, org_id):
             f_company=d["f_company"], f_industry=d["f_industry"], f_partner=d["f_partner"], f_contact=d["f_contact"], choose=d["choose"],
             industries="".join(f"<option>{x}</option>" for x in d["industries"]),
             partners="".join(f"<option>{x}</option>" for x in d["partners"]),
-            submit=d["submit"], agree=d["agree"], out_msg=d["out_msg"], copy=d["copy"], copied=d["copied"], mail_btn=d["mail_btn"],
+            submit=d["submit"], sending=d["sending"], ok_msg=html.escape(d["ok_msg"]), agree=d["agree"], out_msg=d["out_msg"], copy=d["copy"], copied=d["copied"], mail_btn=d["mail_btn"],
             about_h=d["about_h"], about_p=d["about_p"], founder=d["founder"], portrait_alt=html.escape(d["portrait_alt"]),
             facts="".join(f"<li>{x}</li>" for x in d["facts"]),
             faq_h=d["faq_h"], faq=faq_html, contact_h=d["contact_h"], contact_p=d["contact_p"],

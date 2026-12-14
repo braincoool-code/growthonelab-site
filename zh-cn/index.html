@@ -77,6 +77,7 @@ input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px
 input:focus,select:focus{outline:none;border-color:var(--y)}
 form>.btn{width:100%;padding:15px;font-size:16px}
 .agree{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .reg-out{display:none;margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
 .reg-out p{margin:0 0 10px;font-size:14.5px;color:var(--y);font-weight:700;line-height:1.7}
 .reg-out pre{white-space:pre-wrap;word-break:break-all;margin:0 0 12px;font:inherit;font-size:14.5px;line-height:1.7;color:var(--sub)}
@@ -136,15 +137,16 @@ footer a{color:inherit;text-underline-offset:3px}
 <section class="sec" id="register"><div class="wrap">
   <h2>预先登记</h2>
   <p>平台上线消息与首批对接安排，将优先通知已登记的企业。只需填写四项。</p>
-  <form class="reg" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[平台预先登记] 中国企业 (zh-cn)" data-side="zh-cn">
+  <form class="reg" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[平台预先登记] 中国企业 (zh-cn)" data-side="zh-cn" data-ok="登记成功。平台上线时，我们会第一时间通知您。" data-sending="正在提交…">
+    <div class="hp" aria-hidden="true"><input name="botcheck" tabindex="-1" autocomplete="off"></div>
     <input type="hidden" name="page" value="中国企业 (/zh-cn/)">
     <div class="f"><label for="r-c">公司名称</label><input id="r-c" name="company" autocomplete="organization" required></div>
     <div class="f"><label for="r-i">行业</label><select id="r-i" name="industry" required><option value="">请选择</option><option>纺织·面料</option><option>材料·零部件·设备</option><option>食品</option><option>化妆品·日用品</option><option>其他</option></select></div>
     <div class="f"><label for="r-p">寻找的合作伙伴</label><select id="r-p" name="partner" required><option value="">请选择</option><option>韩国供应商·制造商</option><option>韩国经销商·进口商</option><option>进入韩国市场的合作伙伴</option><option>其他</option></select></div>
     <div class="f"><label for="r-t">联系方式（邮箱、微信或电话）</label><input id="r-t" name="contact" required></div>
-    <button class="btn" type="submit">发送登记邮件</button>
+    <button class="btn" type="submit">提交登记</button>
     <p class="agree">您填写的联系方式仅用于平台上线通知与登记确认。</p>
-    <div class="reg-out" role="status"><p>已为您打开邮件程序，请在邮件程序中点击“发送”完成登记。若邮件程序没有打开，请复制以下内容，发送至 founder@growthonelab.com。</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="已复制">复制内容</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">用邮件程序发送</a></div></div>
+    <div class="reg-out" role="status"><p>提交没有成功。请复制以下内容发送至 founder@growthonelab.com，或用邮件程序发送。</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="已复制">复制内容</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">用邮件程序发送</a></div></div>
   </form>
 </div></section>
 <section class="sec" id="about"><div class="wrap">
@@ -167,15 +169,27 @@ footer a{color:inherit;text-underline-offset:3px}
 <footer><div class="wrap"><span>GrowthOneLab（그로스원랩）· 代表 Okkyum Lee（이옥겸）</span><span><a href="mailto:founder@growthonelab.com">founder@growthonelab.com</a> · <a href="/" hreflang="ko" lang="ko">한국어 홈페이지</a></span></div></footer>
 <script>
 (function(){
+  /* 구글 시트로 바로 등록(INQ). 주소가 비었거나 실패하면 내용 복사·메일로 안내 */
+  var INQ='https://script.google.com/macros/s/AKfycbyqXKN0HY2-BnDwvt_2lkpMMW-WcjMgPAL-wtRM4J93CALi9bXb3HUkdMlbwwkykhS4/exec';
+  var MAP={page:'구분',company:'회사명',industry:'업종',partner:'찾는 파트너',contact:'연락처'};
+  var us='';try{us=new URLSearchParams(location.search).get('utm_source')||'';}catch(e){}
   var forms=document.querySelectorAll('form.reg');
   for(var k=0;k<forms.length;k++)forms[k].addEventListener('submit',function(e){
     e.preventDefault();
-    var f=this,lines=[],els=f.querySelectorAll('input,select');
-    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name)continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));}
+    var f=this,lines=[],fd=new URLSearchParams(),els=f.querySelectorAll('input,select'),btn=f.querySelector('button[type=submit]');
+    if(f.botcheck&&f.botcheck.value)return;
+    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name||el.name==='botcheck')continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));if(el.value)fd.append(MAP[el.name]||el.name,el.value);}
+    fd.set('구분','중화권 사전 등록 · '+(fd.get('구분')||''));fd.set('페이지',location.pathname);if(us)fd.set('utm_source',us);
     var body=lines.join('\n'),mail='mailto:founder@growthonelab.com?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(body);
-    var out=f.querySelector('.reg-out');out.querySelector('pre').textContent=body;out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';
-    try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}
-    location.href=mail;
+    var out=f.querySelector('.reg-out'),msg=out.querySelector('p'),failMsg=msg.getAttribute('data-fail')||msg.textContent;msg.setAttribute('data-fail',failMsg);
+    function fallback(){msg.textContent=failMsg;out.querySelector('pre').textContent=body;out.querySelector('pre').style.display='';out.querySelector('.row').style.display='';out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';}
+    if(!INQ){fallback();try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}location.href=mail;return;}
+    if(btn.disabled)return;var label=btn.textContent;btn.disabled=true;btn.textContent=f.getAttribute('data-sending');out.style.display='none';
+    fetch(INQ,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.ok)throw new Error('not ok');
+      msg.textContent=f.getAttribute('data-ok');out.querySelector('pre').style.display='none';out.querySelector('.row').style.display='none';out.style.display='block';f.reset();
+      try{gtag('event','generate_lead',{method:'platform_preregister_sheet',side:f.getAttribute('data-side')});}catch(err){}
+    }).catch(function(){fallback();try{gtag('event','lead_form_error',{form:'zh'});}catch(err){}}).then(function(){btn.disabled=false;btn.textContent=label;});
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]');if(!b)return;

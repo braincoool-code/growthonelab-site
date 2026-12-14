@@ -34,26 +34,28 @@
 <button type="button" role="tab" id="tab-kr" aria-selected="true" aria-controls="reg-kr">한국 기업</button>
 <button type="button" role="tab" id="tab-cn" aria-selected="false" aria-controls="reg-cn">중화권 기업 · 中華區企業</button>
 </div>
-<form class="reg" id="reg-kr" role="tabpanel" aria-labelledby="tab-kr" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[플랫폼 사전 등록] 한국 기업" data-side="kr">
+<form class="reg" id="reg-kr" role="tabpanel" aria-labelledby="tab-kr" action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[플랫폼 사전 등록] 한국 기업" data-side="kr" data-ok="등록됐습니다. 플랫폼 공개 소식을 먼저 알려 드리겠습니다.">
+<div class="hp" aria-hidden="true"><label>비워 두세요<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
 <input type="hidden" name="구분" value="한국 기업 (/platform/)">
 <div class="f"><label for="kr-c">회사명</label><input id="kr-c" name="회사명" autocomplete="organization" required></div>
 <div class="f"><label for="kr-i">업종</label><select id="kr-i" name="업종" required><option value="">골라 주세요</option><option>섬유·원단</option><option>소재·부품·장비</option><option>식품</option><option>화장품·생활용품</option><option>기타</option></select></div>
 <div class="f"><label for="kr-p">찾는 파트너</label><select id="kr-p" name="찾는 파트너" required><option value="">골라 주세요</option><option>중화권 바이어(구매기업)</option><option>현지 유통사·에이전트</option><option>생산·제조 파트너</option><option>기타</option></select></div>
 <div class="f"><label for="kr-t">연락처 (이메일 또는 전화)</label><input id="kr-t" name="연락처" autocomplete="email" required></div>
-<button class="btn" type="submit">사전 등록 메일 보내기</button>
+<button class="btn" type="submit">사전 등록하기</button>
 <p class="agree">적어 주신 연락처는 플랫폼 공개 안내와 등록 확인 연락에만 씁니다.</p>
-<div class="reg-out" role="status"><p>메일 앱에서 [보내기]까지 눌러야 등록됩니다. 메일 앱이 열리지 않았다면 아래 내용을 복사해 founder@growthonelab.com으로 보내 주세요.</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="복사했습니다">내용 복사</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">메일 앱으로 보내기</a></div></div>
+<div class="reg-out" role="status"><p>등록이 되지 않았습니다. 아래 내용을 복사해 founder@growthonelab.com으로 보내 주시거나 메일 앱으로 보내 주세요.</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="복사했습니다">내용 복사</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">메일 앱으로 보내기</a></div></div>
 </form>
-<form class="reg" id="reg-cn" role="tabpanel" aria-labelledby="tab-cn" hidden action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[플랫폼 사전 등록] 중화권 기업" data-side="cn">
+<form class="reg" id="reg-cn" role="tabpanel" aria-labelledby="tab-cn" hidden action="mailto:founder@growthonelab.com" method="post" enctype="text/plain" data-subject="[플랫폼 사전 등록] 중화권 기업" data-side="cn" data-ok="등록됐습니다. 플랫폼 공개 소식을 먼저 알려 드리겠습니다.">
+<div class="hp" aria-hidden="true"><label>비워 두세요<input name="botcheck" tabindex="-1" autocomplete="off"></label></div>
 <p class="agree" lang="zh-TW">中文頁面：<a href="/zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a> · <a href="/zh-tw/" hreflang="zh-TW">繁體中文（台灣）</a> · <a href="/zh-hk/" hreflang="zh-HK" lang="zh-HK">繁體中文（香港）</a></p>
 <input type="hidden" name="구분" value="중화권 기업 (/platform/)">
 <div class="f"><label for="cn-c">회사명</label><input id="cn-c" name="회사명" autocomplete="organization" required></div>
 <div class="f"><label for="cn-i">업종</label><select id="cn-i" name="업종" required><option value="">골라 주세요</option><option>섬유·원단</option><option>소재·부품·장비</option><option>식품</option><option>화장품·생활용품</option><option>기타</option></select></div>
 <div class="f"><label for="cn-p">찾는 파트너</label><select id="cn-p" name="찾는 파트너" required><option value="">골라 주세요</option><option>한국 공급사·제조사</option><option>한국 유통사·수입사</option><option>한국 진출·투자 파트너</option><option>기타</option></select></div>
 <div class="f"><label for="cn-t">연락처 (이메일·위챗·전화)</label><input id="cn-t" name="연락처" required></div>
-<button class="btn" type="submit">사전 등록 메일 보내기</button>
+<button class="btn" type="submit">사전 등록하기</button>
 <p class="agree">적어 주신 연락처는 플랫폼 공개 안내와 등록 확인 연락에만 씁니다.</p>
-<div class="reg-out" role="status"><p>메일 앱에서 [보내기]까지 눌러야 등록됩니다. 메일 앱이 열리지 않았다면 아래 내용을 복사해 founder@growthonelab.com으로 보내 주세요.</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="복사했습니다">내용 복사</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">메일 앱으로 보내기</a></div></div>
+<div class="reg-out" role="status"><p>등록이 되지 않았습니다. 아래 내용을 복사해 founder@growthonelab.com으로 보내 주시거나 메일 앱으로 보내 주세요.</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="복사했습니다">내용 복사</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">메일 앱으로 보내기</a></div></div>
 </form>
 
 <h2 id="faq">자주 묻는 질문</h2>
@@ -75,16 +77,26 @@
     for(var j=0;j<tabs.length;j++){var on=tabs[j]===this;tabs[j].setAttribute('aria-selected',on?'true':'false');document.getElementById(tabs[j].getAttribute('aria-controls')).hidden=!on;}
   });
   var us='';try{us=new URLSearchParams(location.search).get('utm_source')||sessionStorage.getItem('utm_source')||'';}catch(e){}
+  /* 구글 시트로 바로 등록(INQ). 주소가 비었거나 실패하면 내용 복사·메일 앱으로 안내 */
+  var INQ='https://script.google.com/macros/s/AKfycbyqXKN0HY2-BnDwvt_2lkpMMW-WcjMgPAL-wtRM4J93CALi9bXb3HUkdMlbwwkykhS4/exec';
   var forms=document.querySelectorAll('form.reg');
   for(var k=0;k<forms.length;k++)forms[k].addEventListener('submit',function(e){
     e.preventDefault();
-    var f=this,lines=[],els=f.querySelectorAll('input,select,textarea');
-    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name)continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));}
-    if(us)lines.push('utm_source: '+us);
+    var f=this,lines=[],fd=new URLSearchParams(),els=f.querySelectorAll('input,select,textarea'),btn=f.querySelector('button[type=submit]');
+    if(f.botcheck&&f.botcheck.value)return;
+    for(var n=0;n<els.length;n++){var el=els[n];if(!el.name||el.name==='botcheck')continue;var lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;lines.push((lab?lab.textContent:el.name)+': '+(el.value||'-'));if(el.value)fd.append(el.name,el.value);}
+    if(us){lines.push('utm_source: '+us);fd.set('utm_source',us);}
+    fd.set('구분','플랫폼 사전 등록 · '+(fd.get('구분')||f.getAttribute('data-side')));fd.set('페이지',location.pathname);
     var body=lines.join('\n'),mail='mailto:founder@growthonelab.com?subject='+encodeURIComponent(f.getAttribute('data-subject'))+'&body='+encodeURIComponent(body);
-    var out=f.querySelector('.reg-out');out.querySelector('pre').textContent=body;out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';
-    try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}
-    location.href=mail;
+    var out=f.querySelector('.reg-out'),msg=out.querySelector('p'),failMsg=msg.getAttribute('data-fail')||msg.textContent;msg.setAttribute('data-fail',failMsg);
+    function fallback(){msg.textContent=failMsg;out.querySelector('pre').textContent=body;out.querySelector('pre').style.display='';out.querySelector('.row').style.display='';out.querySelector('[data-mail]').setAttribute('href',mail);out.style.display='block';}
+    if(!INQ){fallback();try{gtag('event','generate_lead',{method:'platform_preregister',side:f.getAttribute('data-side')});}catch(err){}location.href=mail;return;}
+    if(btn.disabled)return;var label=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';out.style.display='none';
+    fetch(INQ,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.ok)throw new Error('not ok');
+      msg.textContent=f.getAttribute('data-ok');out.querySelector('pre').style.display='none';out.querySelector('.row').style.display='none';out.style.display='block';f.reset();
+      try{gtag('event','generate_lead',{method:'platform_preregister_sheet',side:f.getAttribute('data-side')});}catch(err){}
+    }).catch(function(){fallback();try{gtag('event','lead_form_error',{form:'platform'});}catch(err){}}).then(function(){btn.disabled=false;btn.textContent=label;});
   });
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-copy]');if(!b)return;
