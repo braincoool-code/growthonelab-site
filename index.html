@@ -919,7 +919,7 @@ body::before{content:none}
     if(!INQ){sent.textContent='메일 앱에서 [보내기]까지 눌러야 접수됩니다. 메일 앱이 열리지 않았다면 050-6683-1027로 전화 주세요.';sent.style.display='block';try{gtag('event','generate_lead',{method:'mail_form',heard_from:heard});}catch(x){}return;}
     e.preventDefault();
     if(sbtn.disabled)return;
-    var fd=new URLSearchParams(new FormData(form));fd.set('구분','상담 신청');fd.set('페이지',location.pathname+location.hash);
+    var fd=new URLSearchParams(new FormData(form));fd.set('구분','상담 신청');fd.set('페이지',location.pathname+location.hash);var ts=document.getElementById('t');if(ts&&ts.selectedIndex>=0)fd.set('상황',ts.options[ts.selectedIndex].text);
     var label=sbtn.textContent;sbtn.disabled=true;sbtn.textContent='보내는 중…';fail.style.display='none';sent.style.display='none';
     fetch(INQ,{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
       if(!j||!j.ok)throw new Error('not ok');
