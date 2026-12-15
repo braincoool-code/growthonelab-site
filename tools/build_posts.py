@@ -232,8 +232,8 @@ PAGE = """<!DOCTYPE html>
 <meta property="article:published_time" content="{date}">
 <meta property="article:modified_time" content="{modified}">
 <script type="application/ld+json">{ld}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{ga}');</script>
+<!-- GA4: 실제 사이트에서만 기록, ?notrack=1 로 연 브라우저는 제외, &#38;·&amp; 로 깨진 utm 링크는 바로잡는다 (index.html 머리말과 같은 규칙) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(){{try{{var h=location.hash.slice(1),q=location.search.slice(1);if(h.indexOf('utm_')<0&&!/(^|&)amp;/.test(q))return;var id=(h.match(/(?:^|#)([a-z]\d{{2}})$/)||[])[1]||'',seen={{}},out=[];(q+'&'+h.replace(/(?:^|#)[a-z]\d{{2}}$/,'')).split(/[&;]/).forEach(function(x){{var k=x.split('=')[0];if(x.indexOf('=')>0&&/^[A-Za-z_][\w-]*$/.test(k)&&!seen[k]){{seen[k]=1;out.push(x);}}}});if(!id)id=(out.join('&').match(/(?:^|&)utm_campaign=([a-z]\d{{2}})_/)||[])[1]||'';if(location.pathname!=='/')id='';history.replaceState(null,'',location.pathname+(out.length?'?'+out.join('&'):'')+(id?'#'+id:''));}}catch(e){{}}}})();(function(id){{try{{var nq=location.search;if(/[?&]notrack=1(&|$)/.test(nq))localStorage.setItem('go_notrack','1');if(/[?&]notrack=0(&|$)/.test(nq))localStorage.removeItem('go_notrack');if(localStorage.getItem('go_notrack')==='1')return;}}catch(e){{}}if(!/(^|\.)growthonelab\.com$/.test(location.hostname))return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);gtag('js',new Date());gtag('config',id);}})('{ga}');</script>
 {font}
 {style}
 </head>
