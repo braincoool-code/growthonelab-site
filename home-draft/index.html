@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>그로스원랩 | 중소기업 성장 컨설팅 (시안)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#0B1220;--bg2:#111B2E;--line:#22304A;--ink:#F4F6FA;--mute:#A9B4C8;--dim:#6F7C95;--lime:#E6FF3F;--paper:#F5F7FA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:9;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo svg{width:28px;height:28px}
+header nav{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--mute)}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px}
+.btn.p{background:var(--lime);color:#0B1220}.btn.g{border:1px solid var(--line);color:var(--ink)}
+header .btn{height:40px;font-size:14px;padding:0 16px}
+.hero{padding:72px 0 0}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end}
+.eyebrow{color:var(--lime);font-weight:700;font-size:15px;margin-bottom:18px}
+h1{font-size:54px;line-height:1.22;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{margin-top:22px;font-size:19px;color:var(--mute);max-width:560px}
+.cta{display:flex;gap:12px;margin:32px 0 64px;flex-wrap:wrap}
+.who{position:relative;border-radius:24px 24px 0 0;overflow:hidden;background:#fff;aspect-ratio:455/520}
+.who img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.who .tag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(11,18,32,.92);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.who .tag b{display:block;font-size:18px}.who .tag span{font-size:14px;color:var(--mute)}
+.nums{background:var(--lime);color:#0B1220}
+.nums .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums .w>div{padding:30px 20px;border-left:1px solid rgba(11,18,32,.18)}
+.nums .w>div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.nums span{font-size:14.5px;font-weight:600;opacity:.8}
+section{padding:96px 0}
+.sec-h{margin-bottom:40px;max-width:720px}
+.sec-h p.k{color:var(--lime);font-weight:700;font-size:14px;margin-bottom:10px}
+h2{font-size:36px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+.sec-h p.s{margin-top:14px;color:var(--mute);font-size:17px}
+.cases{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.case{grid-column:span 2;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;min-height:190px}
+.case:nth-child(n+4){grid-column:span 3}
+.case:hover{border-color:var(--lime)}
+.case .chip{font-size:13px;font-weight:700;color:var(--lime)}
+.case .q{font-size:20px;font-weight:700;line-height:1.45}
+.case .go{margin-top:auto;font-size:14px;color:var(--mute)}
+.light{background:var(--paper);color:#0B1220}
+.light .sec-h p.k{color:#4A5A00}.light .sec-h p.s{color:#4B5870}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.svc a{background:#fff;border:1px solid #DDE3EC;border-radius:18px;padding:28px;display:block}
+.svc a:hover{border-color:#0B1220}
+.svc .no{font-size:13px;font-weight:800;color:#6F7C95}
+.svc h3{font-size:22px;margin:8px 0 10px}
+.svc p{color:#4B5870;font-size:16px}
+.svc .more{display:inline-block;margin-top:16px;font-weight:700;font-size:14.5px;border-bottom:2px solid #C5E000}
+table{width:100%;border-collapse:collapse;font-size:16px}
+.cmp{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+th,td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+thead th{font-size:14px;color:var(--mute);background:var(--bg2)}
+thead th.us{color:#0B1220;background:var(--lime)}
+td:first-child{color:var(--mute);width:16%;font-weight:600}
+td.us{background:rgba(230,255,63,.07);font-weight:600}
+td.them{color:var(--mute);width:30%}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.steps li{background:#fff;border:1px solid #DDE3EC;border-radius:16px;padding:22px 18px}
+.steps .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:#0B1220;color:var(--lime);font-weight:800;font-size:14px;align-items:center;justify-content:center}
+.steps h3{font-size:17px;margin:14px 0 8px;line-height:1.4}
+.steps p{font-size:14.5px;color:#4B5870}
+.note{margin-top:20px;color:#4B5870;font-size:15.5px}
+.fd{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:start}
+.fd .ph{border-radius:20px;overflow:hidden;background:#fff}
+.fd .ph img{width:100%;height:auto;display:block}
+.fd h3{font-size:15px;color:var(--lime);margin:28px 0 10px}
+.fd h3:first-of-type{margin-top:0}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:20px;display:grid;gap:14px}
+.tl b{display:block;font-size:17px}.tl span{color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;color:var(--mute)}
+.sers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ser{background:#fff;border:1px solid #DDE3EC;border-radius:18px;padding:26px}
+.ser .cnt{font-size:13px;font-weight:800;color:#6F7C95}
+.ser h3{font-size:21px;margin:4px 0 4px}.ser .d{color:#4B5870;font-size:15px;margin-bottom:14px}
+.ser ul{list-style:none;border-top:1px solid #E6EAF0}
+.ser li a{display:block;padding:11px 0;border-bottom:1px solid #E6EAF0;font-size:15.5px}
+.ser li a:hover{text-decoration:underline}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:18px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--lime)}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:var(--mute);font-size:16px;max-width:760px}
+.end{background:var(--lime);color:#0B1220;text-align:center}
+.end h2{font-size:38px}.end p{margin:14px 0 28px;font-size:18px;font-weight:500}
+.end .btn.p{background:#0B1220;color:var(--lime)}.end .btn.g{border-color:#0B1220;color:#0B1220}
+.end .cta{justify-content:center;margin:0}
+footer{padding:36px 0;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{margin-left:14px}footer a:first-child{margin-left:0}
+@media(max-width:860px){
+header nav{display:none}header .btn{margin-left:auto}
+.hero{padding-top:40px}.hero .w{grid-template-columns:1fr;gap:0}
+h1{font-size:34px}.lead{font-size:17px}.cta{margin-bottom:36px}.cta .btn{flex:1}
+.who{max-width:340px;margin:0 auto;width:100%}
+.nums .w{grid-template-columns:1fr 1fr}.nums .w>div{padding:18px 12px 18px 0;border-left:0}.nums b{font-size:26px}
+section{padding:60px 0}h2{font-size:26px}
+.cases{grid-template-columns:1fr}.case,.case:nth-child(n+4){grid-column:auto;min-height:0}
+.svc,.sers{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+.cmp{overflow-x:auto}table{min-width:560px;font-size:15px}
+.fd{grid-template-columns:1fr;gap:28px}.fd .ph{max-width:240px}
+.end h2{font-size:27px}
+}
+</style></head><body>
+<header><div class="w"><a class="logo" href="/"><svg viewBox="0 0 30 30"><rect width="30" height="30" rx="8" fill="#0B1220" stroke="#22304A"/><path d="M5 22L10 17L14 20L20 15V6L16.5 9.5" fill="none" stroke="#E6FF3F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>그로스원랩</a>
+<nav><a href="#cases">상황별 진단</a><a href="#services">서비스</a><a href="#steps">진행 단계</a><a href="#founder">대표</a><a href="#writing">글</a></nav><a class="btn p" href="/#contact">상담 신청</a></div></header>
+<div class="hero"><div class="w"><div>
+<p class="eyebrow">중소기업 성장 컨설팅 · 그로스원랩</p>
+<h1>죽어라 노력해도<br>매출이 <em>제자린가요?</em></h1>
+<p class="lead">원인을 진단하고 해결 방안을 찾아드립니다. 국내 판로와 마케팅, AI 전환(AX), 중화권 진출 가운데 회사 상황에 맞는 길부터 함께 정합니다.</p>
+<div class="cta"><a class="btn p" href="/#contact">상담 신청</a><a class="btn g" href="#cases">내 상황부터 보기</a></div>
+</div><div class="who"><img src="/card/photo.jpg" alt="그로스원랩 대표 이옥겸" width="910" height="1170"><div class="tag"><b>이옥겸 대표</b><span>SK그룹 자회사 23년 · 상하이 4년 · 타이베이 6년</span></div></div></div></div>
+<div class="nums"><div class="w"><div><b>25년</b><span>전략기획·글로벌 B2B 마케팅</span></div><div><b>10년</b><span>중화권 주재 (상하이·타이베이)</span></div><div><b>10억→200억</b><span>대만 지사장 재임 중 지사 매출(약)</span></div><div><b>38편</b><span>대표가 직접 쓴 연재 글</span></div></div></div>
+<section id="cases"><div class="w"><div class="sec-h"><p class="k">상황별 진단</p><h2>지금 어떤 상황에 가까우세요?</h2><p class="s">가장 가까운 상황을 고르면 먼저 할 단계를 보여 드립니다.</p></div><div class="cases"><a class="case" href="/#s1"><span class="chip">혼자 모든 걸 다 하는 사장님</span><span class="q">“성장은 해야 되는데, 모든 일을 내가 해야 해요.”</span><span class="go">먼저 할 단계 보기</span></a><a class="case" href="/#s2"><span class="chip">소수의 직원과 함께하는 사장님</span><span class="q">“직원을 늘려야 매출이 느는데, 월급 주고 나면 남는 게 없어요.”</span><span class="go">먼저 할 단계 보기</span></a><a class="case" href="/#s3"><span class="chip">매출이 안정된 회사</span><span class="q">“매출은 안정됐는데, 더 크려면 투자가 필요해요.”</span><span class="go">먼저 할 단계 보기</span></a><a class="case" href="/#s4"><span class="chip">신규 아이템이 필요한 회사</span><span class="q">“지금 사업으론 더 클 데가 안 보여요.”</span><span class="go">먼저 할 단계 보기</span></a><a class="case" href="/#s5"><span class="chip">신규 시장이 필요한 회사</span><span class="q">“국내에선 할 만큼 했어요. 이제 해외로 나가야 해요.”</span><span class="go">먼저 할 단계 보기</span></a></div></div></section>
+<section id="services" class="light"><div class="w"><div class="sec-h"><p class="k">서비스</p><h2>해결 방안은 회사마다 다릅니다</h2><p class="s">필요한 것만 골라서 진행합니다. 필요 없는 단계까지 권하지 않습니다.</p></div>
+<div class="svc">
+<a href="/#consulting"><span class="no">01</span><h3>성장 컨설팅</h3><p>매출이 멈춘 원인을 찾고, 바꿀 과제와 순서를 정해 실행까지 함께 봅니다.</p><span class="more">다섯 단계 보기</span></a>
+<a href="/services/ax/"><span class="no">02</span><h3>AX 컨설팅</h3><p>매주 반복하는 일을 AI로 바꿔, 매출을 늘릴 일에 시간을 돌립니다.</p><span class="more">중소기업 AI 전환</span></a>
+<a href="/services/china/"><span class="no">03</span><h3>중화권 진출</h3><p>중국·대만 시장 진출과 바이어 발굴을 현지 주재 경험으로 함께 준비합니다.</p><span class="more">중국 · 대만 진출 컨설팅</span></a>
+<a href="/about/"><span class="no">04</span><h3>강의 · 멘토링</h3><p>기관과 기업을 대상으로 AI·마케팅, 중화권 현지 문화와 상거래 습관을 강의합니다.</p><span class="more">강의 이력 보기</span></a>
+</div></div></section>
+<section><div class="w"><div class="sec-h"><p class="k">일하는 방식</p><h2>보고서로 끝내지 않습니다</h2></div>
+<div class="cmp"><table><thead><tr><th></th><th>보고서로 끝나는 컨설팅</th><th class="us">그로스원랩</th></tr></thead><tbody>
+<tr><td>시작</td><td class="them">정해진 묶음으로 계약</td><td class="us">다섯 단계 중 필요한 단계만. 진단만 받고 끝내셔도 됩니다</td></tr>
+<tr><td>실행</td><td class="them">보고서 전달 후 종료</td><td class="us">주 단위나 격주로 내부 회의에 함께 들어가 실행을 챙깁니다</td></tr>
+<tr><td>담당</td><td class="them">계약 뒤 실무자 배정</td><td class="us">상담부터 실행 점검까지 대표가 직접 맡습니다</td></tr>
+<tr><td>해외</td><td class="them">자료 조사 중심</td><td class="us">상하이 4년·타이베이 6년 주재 경험으로 현지 사정을 반영합니다</td></tr>
+</tbody></table></div></div></section>
+<section id="steps" class="light"><div class="w"><div class="sec-h"><p class="k">진행 단계</p><h2>다섯 단계 중 필요한 단계를 골라서 진행합니다</h2></div><ol class="steps"><li><span class="n">1</span><h3>현황 진단</h3><p>매출이 왜 멈췄는지, 무엇이 성장을 막는지 원인부터 찾습니다.</p></li><li><span class="n">2</span><h3>해결 방향 제시</h3><p>바꿀 과제와 순서, 맡을 사람을 정한 실행 계획을 드립니다.</p></li><li><span class="n">3</span><h3>핵심 과제 실행 파트너십</h3><p>주 단위나 격주로 내부 회의에 함께 들어가 과제가 실제로 실행되게 챙깁니다.</p></li><li><span class="n">4</span><h3>성장 로드맵 실행 자문</h3><p>1년에서 길게는 2~3년까지 성장 계획을 세우고 끝까지 자문합니다.</p></li><li><span class="n">5</span><h3>자문 구독 서비스</h3><p>매월이나 분기마다 숫자를 함께 보고 다음 수를 상의합니다.</p></li></ol><p class="note">단계마다 하는 일의 크기는 회사 상황에 맞춰 정합니다.</p></div></section>
+<section id="founder"><div class="w"><div class="sec-h"><p class="k">대표</p><h2>현장에서 25년, 중화권에서 10년</h2></div>
+<div class="fd"><div class="ph"><img src="/card/photo.jpg" alt="이옥겸 대표" width="910" height="1170"></div><div>
+<h3>경력</h3><ul class="tl"><li><b>SK그룹 자회사 23년</b><span>전략기획과 글로벌 B2B 마케팅을 맡았습니다.</span></li><li><b>상하이 4년 · 타이베이 6년 주재</b><span>대만 지사장으로 일하는 동안 지사 매출이 약 10억 원에서 약 200억 원이 됐습니다.</span></li><li><b>글로벌기업 한국지사 임원 2년</b><span>국내 반도체 대기업에 해외 제품을 소개하고 공급했습니다.</span></li><li><b>그로스원랩 대표</b><span>1인 사장님부터 해외 진출을 앞둔 기업까지 성장을 돕고 있습니다.</span></li></ul>
+<h3>강의 · 멘토링</h3><div class="tags"><span>중소벤처기업진흥공단 해외파견 예정자 교육</span><span>2026 모두의 창업 책임멘토</span><span>공공 일자리 사업 강의 20여 회</span><span>소상공인 AI 컨설턴트 양성과정</span></div>
+<h3>학력</h3><div class="tags"><span>고려대학교 경영학과</span><span>대만 국립정치대학 MBA</span><span>상해교통대 EMBA</span></div>
+<p style="margin-top:28px"><a class="btn g" href="/about/">대표 이력 전체 보기</a></p></div></div></div></section>
+<section id="writing" class="light"><div class="w"><div class="sec-h"><p class="k">글</p><h2>대표가 직접 쓰는 연재 38편</h2><p class="s">상담 전에 먼저 읽어 보셔도 좋습니다.</p></div><div class="sers"><article class="ser"><p class="cnt">11편</p><h3>차이나 트렌드 100</h3><p class="d">중국 시장과 현지 상거래 습관</p><ul><li><a href="/post/c11/">중국 거래처에 물건을 보냈는데 돈을 못 받으면 어떡하나요?</a></li><li><a href="/post/c10/">테무·알리는 한국 중소기업에 위협인가요, 기회인가요?</a></li><li><a href="/post/c09/">중국 소비자는 어디서 정보를 찾나요?</a></li></ul></article><article class="ser"><p class="cnt">11편</p><h3>마케팅 대표 질문 100</h3><p class="d">매출이 멈춘 대표가 묻는 질문</p><ul><li><a href="/post/m11/">일은 잘하는데 왜 사업은 그대로일까? (마케팅 책읽기 ①: 1페이지 마케팅 플랜)</a></li><li><a href="/post/m10/">고객의 진짜 불편을 찾는 법</a></li><li><a href="/post/m09/">고객에게 물었는데 왜 틀렸나?</a></li></ul></article><article class="ser"><p class="cnt">13편</p><h3>AX 도전기 100</h3><p class="d">AI로 일을 바꿔 본 기록</p><ul><li><a href="/post/a13/">책 한 권 펴고 1시간, 홈페이지 글 한 편이 일곱 채널 원고가 되기까지</a></li><li><a href="/post/a12/">혼자서는 못 하던 영상 편집, Claude와 함께 빠진 15분을 살리다</a></li><li><a href="/post/a11/">Claude 크롬 확장 프로그램이 연결되지 않을 때, 원인과 해결 방법</a></li></ul></article><article class="ser"><p class="cnt">3편</p><h3>경영 노트 100</h3><p class="d">법인 운영과 경영 트렌드</p><ul><li><a href="/post/b03/">권태사회란 무엇이고, 바쁜 대표는 어떻게 벗어날까 (트렌드 코리아 2027 읽기 ①)</a></li><li><a href="/post/b02/">자본금 100만 원 법인, 바보 같은 선택일까 똑똑한 선택일까</a></li><li><a href="/post/b01/">사업 3년이 안 된 법인 대표님, 주식 평가 방식이 바뀌기 전에 할 일</a></li></ul></article></div></div></section>
+<section><div class="w"><div class="sec-h"><p class="k">자주 묻는 질문</p><h2>상담 전에 많이 물으시는 것</h2></div>
+<details open><summary>진단만 받고 끝내도 되나요?</summary><p>됩니다. 다섯 단계 중 필요한 단계만 고르실 수 있고, 실행을 몇 달 같이 보셔도 됩니다.</p></details>
+<details><summary>어떤 회사가 대상인가요?</summary><p>혼자 모든 일을 하는 1인 사장님부터 해외 진출을 앞둔 기업까지 돕고 있습니다.</p></details>
+<details><summary>어느 단계부터 시작해야 할지 모르겠습니다.</summary><p>지금 상황을 들려주시면 맞는 단계를 말씀드립니다. 필요 없는 단계까지 권하지 않습니다.</p></details>
+<details><summary>상담은 어떻게 신청하나요?</summary><p>상담 신청서에 상황을 짧게 적어 주시면 연락드립니다. 네이버 톡톡이나 전화(050-6683-1027)도 됩니다.</p></details>
+<p style="margin-top:24px"><a href="/faq/" style="color:var(--lime);font-weight:700">자주 묻는 질문 전체 보기</a></p></div></section>
+<section class="end"><div class="w"><h2>어디서부터 시작할지 같이 정해 보세요</h2><p>지금 상황을 들려주시면 맞는 단계를 말씀드립니다.</p><div class="cta"><a class="btn p" href="/#contact">상담 신청</a><a class="btn g" href="https://talk.naver.com/W6LMFLM">네이버 톡톡</a></div></div></section>
+<footer><div class="w"><span>그로스원랩 GrowthOneLab | 대표 이옥겸 | founder@growthonelab.com | 050-6683-1027</span><span><a href="https://blog.naver.com/growthonelab">블로그</a><a href="https://www.youtube.com/@GrowthOneLab">유튜브</a><a href="https://www.instagram.com/growthonelab/">인스타그램</a><a href="https://www.linkedin.com/in/okkyum-lee-global-strategy/">링크드인</a></span></div></footer>
+</body></html>
