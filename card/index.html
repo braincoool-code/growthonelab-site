@@ -51,6 +51,48 @@ h1{font-size:40px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em}
 .qr img{width:96px;height:96px;background:#fff;border-radius:10px;padding:6px}
 .qr p{font-size:13px;color:var(--sub);margin:0;line-height:1.6}
 .copy{margin-top:10px;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nums div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.nums b{display:block;font-size:24px;font-weight:800;color:var(--lime);letter-spacing:-.02em;line-height:1.25}
+.nums span{font-size:13px;color:var(--sub);line-height:1.5;display:block;margin-top:2px}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc a{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--text);text-decoration:none}
+.svc b{display:block;font-size:16px}
+.svc span{display:block;font-size:13px;line-height:1.55;color:var(--sub);margin-top:6px}
+.tl{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--line);display:grid;gap:14px}
+.tl b{display:block;font-size:15px}.tl span{font-size:13.5px;color:var(--sub);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--sub)}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.books a{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.5;font-weight:600}
+.books img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;margin-bottom:10px;background:#fff}
+.books span{display:block;font-size:12.5px;color:var(--sub);font-weight:400;margin-top:4px}
+.posts a{display:block;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:15px;line-height:1.5;margin-bottom:8px}
+.posts em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--lime);margin-bottom:2px}
+.sns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sns a{text-align:center;padding:12px 0;border-radius:12px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px}
+.ask{display:block;margin:28px 24px 0;padding:20px;border-radius:16px;background:var(--lime);color:#0B1220;text-decoration:none}
+.ask b{display:block;font-size:18px}.ask span{font-size:14px;font-weight:500}
+
+.acts{grid-template-columns:repeat(4,1fr);gap:8px}
+.acts a{font-size:12.5px;padding:14px 2px;text-align:center}
+.info{margin:16px 24px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.info a{display:flex;gap:14px;padding:13px 16px;color:var(--text);text-decoration:none;font-size:15px;border-top:1px solid var(--line)}
+.info a:first-child{border-top:0}
+.info span{flex:0 0 76px;color:var(--sub);font-size:13.5px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:28px 24px 0;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;position:sticky;top:8px;z-index:2}
+.tabs button{font:inherit;font-size:14.5px;font-weight:700;padding:11px 0;border:0;border-radius:10px;background:none;color:var(--sub);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--lime);color:#0B1220}
+.qrbig{text-align:center}
+.qrbig img{width:220px;height:220px;background:#fff;border-radius:16px;padding:12px}
+.qrbig p{font-size:14px;line-height:1.6;color:var(--sub);margin:14px 0 4px}
+.cardimg img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.cardimg .copy{display:inline-block;text-decoration:none;margin-top:12px}
+.share{display:block;width:calc(100% - 48px);margin:12px 24px 0;padding:15px;border-radius:14px;background:none;border:1px solid var(--line);color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.foot{text-align:center;font-size:12.5px;color:#6F7C95;margin:24px 0 0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--lime);color:#0B1220;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -66,27 +108,49 @@ h1{font-size:40px;line-height:1.1;margin:10px 0 6px;letter-spacing:-.02em}
   </section>
   <nav class="acts" aria-label="연락하기">
     <a href="tel:050-6683-1027"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>전화</a>
+    <a href="sms:?&body=%EC%9D%B4%EC%98%A5%EA%B2%B8%20%EB%8C%80%ED%91%9C%20%EB%AA%85%ED%95%A8%20https%3A%2F%2Fgrowthonelab.com%2Fcard%2F"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 12.5h6"/></svg>문자로 보내기</a>
     <a href="mailto:founder@growthonelab.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>이메일</a>
     <a href="https://talk.naver.com/W6LMFLM"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>톡톡 문의</a>
   </nav>
   <a class="save" href="/card/leeokgyeom.vcf" download>연락처 저장</a>
-  <section class="sec">
-    <h2>더 보기</h2>
-    <div class="links">
-      <a href="/">그로스원랩 홈페이지 <span>성장 컨설팅</span></a>
-      <a href="/#insights">인사이트 글 <span>차이나 트렌드 · 마케팅 · AX 도전기</span></a>
-      <a href="https://product.kyobobook.co.kr/detail/S000220209471">공저 종이책 <span>교보문고</span></a>
-      <a href="https://braincool.upaper.kr/content/1205787">단독 전자책 <span>유페이퍼</span></a>
-    </div>
-  </section>
-  <section class="sec">
-    <h2>연락처</h2>
-    <p class="contact"><b>전화</b> 050-6683-1027<br><b>이메일</b> founder@growthonelab.com<br><b>홈페이지</b> growthonelab.com</p>
-    <div class="qr"><img src="/card/qr.svg" alt="이 명함 페이지 QR 코드"><p>이 QR을 보여 주면<br>명함이 바로 열립니다.<br><button class="copy" type="button" id="copy">명함 주소 복사</button></p></div>
-  </section>
+  <div class="info">
+    <a href="tel:050-6683-1027"><span>전화</span>050-6683-1027</a>
+    <a href="mailto:founder@growthonelab.com"><span>이메일</span>founder@growthonelab.com</a>
+    <a href="/"><span>홈페이지</span>growthonelab.com</a>
+    <a href="https://talk.naver.com/W6LMFLM"><span>네이버 톡톡</span>그로스원랩</a>
+  </div>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="intro">소개</button><button role="tab" aria-selected="false" data-t="qr">QR</button><button role="tab" aria-selected="false" data-t="img">명함</button><button role="tab" aria-selected="false" data-t="link">링크</button></div>
+  <div class="pane" id="p-intro">
+  <section class="sec"><h2>숫자로 보는 이력</h2><div class="nums"><div><b>25년</b><span>전략기획·글로벌 B2B 마케팅</span></div><div><b>10년</b><span>중화권 주재 (상하이·타이베이)</span></div><div><b>10억→200억</b><span>대만 지사장 재임 중 지사 매출(약)</span></div><div><b>38편</b><span>직접 쓴 연재 글</span></div></div></section>
+  <section class="sec"><h2>하는 일</h2><div class="svc"><a href="/#consulting"><b>성장 컨설팅</b><span>매출이 멈춘 원인을 찾고 실행까지 함께 봅니다</span></a><a href="/services/ax/"><b>AX 컨설팅</b><span>반복하는 일을 AI로 바꿉니다</span></a><a href="/services/china/"><b>중화권 진출</b><span>중국·대만 진출과 바이어 발굴</span></a><a href="/about/"><b>강의 · 멘토링</b><span>AI·마케팅, 중화권 현지 문화</span></a></div></section>
+  <section class="sec"><h2>경력</h2><ul class="tl"><li><b>SK그룹 자회사 23년</b><span>전략기획과 글로벌 B2B 마케팅</span></li><li><b>상하이 4년 · 타이베이 6년 주재</b><span>대만 지사장 재임 중 지사 매출 약 10억 원에서 약 200억 원</span></li><li><b>글로벌기업 한국지사 임원 2년</b><span>국내 반도체 대기업에 해외 제품 소개·공급</span></li><li><b>그로스원랩 대표</b><span>1인 사장님부터 해외 진출을 앞둔 기업까지</span></li></ul></section>
+  <section class="sec"><h2>강의 · 멘토링</h2><div class="chips"><span>중소벤처기업진흥공단 해외파견 예정자 교육</span><span>2026 모두의 창업 책임멘토</span><span>공공 일자리 사업 강의 20여 회</span><span>소상공인 AI 컨설턴트 양성과정</span></div></section>
+  <section class="sec"><h2>학력</h2><div class="chips"><span>고려대학교 경영학과</span><span>대만 국립정치대학 MBA</span><span>상해교통대 EMBA</span></div></section>
+  </div>
+  <div class="pane" id="p-qr" hidden>
+  <section class="sec qrbig"><img src="/card/qr.svg" alt="이 명함 페이지 QR 코드"><p>상대방 휴대폰 카메라로 이 QR을 비추면<br>명함이 바로 열립니다.</p><button class="copy" type="button" id="copy">명함 주소 복사</button></section>
+  </div>
+  <div class="pane" id="p-img" hidden>
+  <section class="sec cardimg"><img src="/card/og.jpg" alt="이옥겸 대표 명함 이미지" width="1200" height="630" loading="lazy"><a class="copy" href="/card/og.jpg" download="이옥겸-그로스원랩-명함.jpg">명함 이미지 저장</a></section>
+  </div>
+  <div class="pane" id="p-link" hidden>
+  <section class="sec"><h2>채널</h2><div class="sns"><a href="https://blog.naver.com/growthonelab">블로그</a><a href="https://www.youtube.com/@GrowthOneLab">유튜브</a><a href="https://www.instagram.com/growthonelab/">인스타그램</a><a href="https://www.threads.com/@growthonelab">스레드</a><a href="https://www.linkedin.com/in/okkyum-lee-global-strategy/">링크드인</a><a href="/">홈페이지</a></div></section>
+  <section class="sec"><h2>저서</h2><div class="books"><a href="https://product.kyobobook.co.kr/detail/S000220209471"><img src="/author/book1.webp" alt="" loading="lazy">은퇴 이후의 삶이 더 흥미로웠다<span>종이책 · 공저 · 교보문고</span></a><a href="https://braincool.upaper.kr/content/1205787"><img src="/author/book2.webp" alt="" loading="lazy">다산에게 배우는 인생 변화 21가지 지혜<span>전자책 · 단독 · 유페이퍼</span></a></div></section>
+  <section class="sec"><h2>최근에 쓴 글</h2><div class="posts"><a href="/post/c11/"><em>차이나 트렌드</em>중국 거래처에 물건을 보냈는데 돈을 못 받으면 어떡하나요?</a><a href="/post/m11/"><em>마케팅 대표 질문</em>일은 잘하는데 왜 사업은 그대로일까? (마케팅 책읽기 ①: 1페이지 마케팅 플랜)</a><a href="/post/a13/"><em>AX 도전기</em>책 한 권 펴고 1시간, 홈페이지 글 한 편이 일곱 채널 원고가 되기까지</a></div></section>
+  </div>
+  <a class="ask" href="/#contact"><b>상담 신청</b><span>지금 상황을 들려주시면 맞는 단계를 말씀드립니다</span></a>
+  <button class="share" type="button" id="share">카톡 등으로 명함 공유하기</button>
+  <p class="foot">그로스원랩 GrowthOneLab</p>
 </main>
+<div id="toast" role="status"></div>
 <script>
-{const b=document.getElementById('copy');b.addEventListener('click',()=>{const u='https://growthonelab.com/card/';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent='복사됐어요'}).catch(()=>{b.textContent=u})})}
+{const U='https://growthonelab.com/card/',t=document.getElementById('toast');
+const toast=m=>{t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const copy=()=>(navigator.clipboard?navigator.clipboard.writeText(U):Promise.reject()).then(()=>toast('명함 주소를 복사했어요')).catch(()=>toast(U));
+document.getElementById('copy').addEventListener('click',copy);
+document.getElementById('share').addEventListener('click',()=>{navigator.share?navigator.share({title:'이옥겸 대표 | 그로스원랩',text:'이옥겸 대표 명함',url:U}).catch(()=>{}):copy()});
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById('p-'+x.dataset.t).hidden=!on});document.querySelector('.tabs').scrollIntoView({block:'start',behavior:'smooth'})}));}
 </script>
 </body>
 </html>
