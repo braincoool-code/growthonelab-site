@@ -62,7 +62,7 @@ L["zh-cn"] = dict(
     partners=["韩国供应商·制造商", "韩国经销商·进口商", "进入韩国市场的合作伙伴", "其他"],
     hidden="中国企业 (/zh-cn/)", subject="[平台预先登记] 中国企业 (zh-cn)",
     submit="提交登记", sending="正在提交…", ok_msg="登记成功。平台上线时，我们会第一时间通知您。",
-    agree="您填写的联系方式仅用于平台上线通知与登记确认。",
+    agree='<label><input type="checkbox" required><span>（必填）同意收集和使用个人信息。</span></label><details><summary>查看详情</summary><ul><li>目的：登记确认联系与平台上线通知</li><li>项目：公司名称、行业、寻找的合作伙伴、联系方式</li><li>保存期限：平台上线通知后1年（申请撤回后立即删除）</li><li>提交内容保存在Google表格（Google LLC，美国）。</li><li>您可以不同意，但将无法完成登记。</li></ul><a href="/privacy/" hreflang="ko" lang="ko">个人信息处理方针（韩文）</a></details>', privacy='个人信息处理方针',
     out_msg="提交没有成功。请复制以下内容发送至 founder@growthonelab.com，或用邮件程序发送。",
     copy="复制内容", copied="已复制", mail_btn="用邮件程序发送",
     faq_h="常见问题",
@@ -120,7 +120,7 @@ L["zh-tw"] = dict(
     partners=["韓國供應商・製造商", "韓國經銷商・進口商", "進入韓國市場的合作夥伴", "其他"],
     hidden="台灣企業 (/zh-tw/)", subject="[平台預先登記] 台灣企業 (zh-tw)",
     submit="送出登記", sending="傳送中…", ok_msg="登記完成。平台上線時，我們會優先通知您。",
-    agree="您填寫的聯絡方式僅用於平台上線通知與登記確認。",
+    agree='<label><input type="checkbox" required><span>（必填）同意蒐集及利用個人資料。</span></label><details><summary>查看詳情</summary><ul><li>目的：登記確認聯絡與平台上線通知</li><li>項目：公司名稱、產業、尋找的合作夥伴、聯絡方式</li><li>保存期限：平台上線通知後1年（申請撤回後立即刪除）</li><li>提交內容儲存於Google試算表（Google LLC，美國）。</li><li>您可以不同意，但將無法完成登記。</li></ul><a href="/privacy/" hreflang="ko" lang="ko">個人資料處理方針（韓文）</a></details>', privacy='個人資料處理方針',
     out_msg="送出沒有成功。請複製以下內容寄至 founder@growthonelab.com，或用郵件程式寄出。",
     copy="複製內容", copied="已複製", mail_btn="用郵件程式寄出",
     faq_h="常見問題",
@@ -178,7 +178,7 @@ L["zh-hk"] = dict(
     partners=["韓國供應商・製造商", "韓國分銷商・進口商", "進軍韓國市場的合作伙伴", "其他"],
     hidden="港澳企業 (/zh-hk/)", subject="[平台預先登記] 港澳企業 (zh-hk)",
     submit="提交登記", sending="傳送中…", ok_msg="登記完成。平台推出時，我們會優先通知閣下。",
-    agree="閣下填寫的聯絡方法只會用於平台推出通知及登記確認。",
+    agree='<label><input type="checkbox" required><span>（必填）同意收集及使用個人資料。</span></label><details><summary>查看詳情</summary><ul><li>目的：登記確認聯絡及平台推出通知</li><li>項目：公司名稱、行業、尋找的合作夥伴、聯絡方法</li><li>保存期限：平台推出通知後1年（申請撤回後即時刪除）</li><li>提交內容儲存於Google試算表（Google LLC，美國）。</li><li>閣下可以不同意，但將無法完成登記。</li></ul><a href="/privacy/" hreflang="ko" lang="ko">個人資料私隱政策（韓文）</a></details>', privacy='個人資料私隱政策',
     out_msg="提交未能完成。請複製以下內容發送至 founder@growthonelab.com，或用電郵程式發送。",
     copy="複製內容", copied="已複製", mail_btn="用電郵程式發送",
     faq_h="常見問題",
@@ -243,6 +243,7 @@ input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px
 input:focus,select:focus{outline:none;border-color:var(--y)}
 form>.btn{width:100%;padding:15px;font-size:16px}
 .agree{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.consent{font-size:14px;color:var(--sub,#555);margin:14px 0 16px}.consent label{display:flex;gap:9px;align-items:flex-start;cursor:pointer;line-height:1.5}.consent input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;padding:0;flex:none}.consent details{margin:6px 0 0 27px;font-size:13.5px;color:var(--mute)}.consent summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.consent ul{margin:6px 0 4px;padding-left:18px}.consent a{color:inherit}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .reg-out{display:none;margin-top:16px;padding:16px;border:1px solid var(--line2);border-radius:12px;background:var(--bg)}
 .reg-out p{margin:0 0 10px;font-size:14.5px;color:var(--y);font-weight:700;line-height:1.7}
@@ -369,8 +370,8 @@ $icon
     <div class="f"><label for="r-i">$f_industry</label><select id="r-i" name="industry" required><option value="">$choose</option>$industries</select></div>
     <div class="f"><label for="r-p">$f_partner</label><select id="r-p" name="partner" required><option value="">$choose</option>$partners</select></div>
     <div class="f"><label for="r-t">$f_contact</label><input id="r-t" name="contact" required></div>
+    <div class="agree consent">$agree</div>
     <button class="btn" type="submit">$submit</button>
-    <p class="agree">$agree</p>
     <div class="reg-out" role="status"><p>$out_msg</p><pre></pre><div class="row"><button class="btn line" type="button" data-copy data-done="$copied">$copy</button><a class="btn line" data-mail href="mailto:founder@growthonelab.com">$mail_btn</a></div></div>
   </form>
 </div></section>
@@ -391,7 +392,7 @@ $icon
   <p>$contact_p</p>$contact_extra
 </div></section>
 </main>
-<footer><div class="wrap"><span>GrowthOneLab（그로스원랩）· $founder</span><span><a href="mailto:$email">$email</a> · <a href="/" hreflang="ko" lang="ko">$ko_link</a></span></div></footer>
+<footer><div class="wrap"><span>GrowthOneLab（그로스원랩）· $founder</span><span><a href="mailto:$email">$email</a> · <a href="/" hreflang="ko" lang="ko">$ko_link</a> · <a href="/privacy/" hreflang="ko" lang="ko"><b>$privacy</b></a></span></div></footer>
 <script>$js</script>
 </body>
 </html>
@@ -436,7 +437,7 @@ def build(root, site, ga_id, icon, email, org_id):
             about_h=d["about_h"], about_p=d["about_p"], founder=d["founder"], portrait_alt=html.escape(d["portrait_alt"]),
             facts="".join(f"<li>{x}</li>" for x in d["facts"]),
             faq_h=d["faq_h"], faq=faq_html, contact_h=d["contact_h"], contact_p=d["contact_p"],
-            contact_extra=(f"\n  <p>{d['contact_extra']}</p>" if d["contact_extra"] else ""), ko_link=d["ko_link"])
+            contact_extra=(f"\n  <p>{d['contact_extra']}</p>" if d["contact_extra"] else ""), ko_link=d["ko_link"], privacy=d["privacy"])
         path = root / code / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:

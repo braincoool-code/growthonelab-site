@@ -172,7 +172,7 @@ def inline(t):
 
 
 def footer_html():
-    fixed = " · ".join(f'<a href="{u}">{n}</a>' for n, u in FIXED)
+    fixed = " · ".join(f'<a href="{u}">{n}</a>' for n, u in FIXED) + ' · <a href="/privacy/"><b>개인정보 처리방침</b></a>'
     ch = " · ".join(f'<a href="{u}" target="_blank" rel="me noopener">{n}</a>' for n, u in CH_ORG + [("X", CH_FOUNDER[1][1]), ("링크드인(대표)", CH_FOUNDER[0][1])])
     zh = " · ".join(f'<a href="{u}" hreflang="{h}" lang="{h}">{n}</a>' for u, h, n in ZH)
     return ('<footer><div class="wrap"><span>그로스원랩 GrowthOneLab | 대표 이옥겸</span>'
