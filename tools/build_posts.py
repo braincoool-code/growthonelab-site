@@ -146,7 +146,7 @@ BOOKS = [("은퇴 이후의 삶이 더 흥미로웠다", "https://product.kyobob
          ("다산에게 배우는 인생 변화 21가지 지혜", "https://braincool.upaper.kr/content/1205787")]
 FIXED = [("대표 소개", "/about/"), ("중국 진출 컨설팅", "/services/china/"), ("대만 진출 컨설팅", "/services/taiwan/"),
          ("중소기업 AI 전환(AX)", "/services/ax/"), ("한·중 B2B 매칭 플랫폼(준비 중)", "/platform/"),
-         ("자주 묻는 질문", "/faq/"), ("전체 글", "/insights/")]
+         ("자주 묻는 질문", "/faq/"), ("전체 글", "/insights/"), ("개인정보 처리방침", "/privacy/")]
 # 중국어 안내 페이지(tools/zh_pages.py 가 만든다): (주소, hreflang, 표시 이름)
 ZH = [("/zh-cn/", "zh-CN", "简体中文"), ("/zh-tw/", "zh-TW", "繁體中文（台灣）"), ("/zh-hk/", "zh-HK", "繁體中文（香港）")]
 SERIES_PAGE = {"cn": ("중국 진출 컨설팅", "/services/china/"), "ax": ("중소기업 AI 전환(AX)", "/services/ax/")}

@@ -73,6 +73,7 @@ L["zh-cn"] = dict(
          ("用什么语言沟通？", "代表可以使用中文与韩文沟通，推荐依据也以中文与韩文提供。")],
     contact_h="联系我们", contact_p="欢迎用中文来信。", contact_extra="",
     ko_link="한국어 홈페이지",
+    privacy_link="个人信息处理方针（韩文）",
 )
 
 L["zh-tw"] = dict(
@@ -131,6 +132,7 @@ L["zh-tw"] = dict(
          ("用什麼語言溝通？", "代表可以用中文與韓文溝通，推薦依據也會以中文與韓文提供。")],
     contact_h="聯絡我們", contact_p="歡迎以中文來信。", contact_extra="",
     ko_link="한국어 홈페이지",
+    privacy_link="個人資料處理方針（韓文）",
 )
 
 L["zh-hk"] = dict(
@@ -189,6 +191,7 @@ L["zh-hk"] = dict(
          ("用甚麼語言溝通？", "代表可以用中文（普通話）及韓文溝通，推薦依據亦會以中文及韓文提供。")],
     contact_h="聯絡我們", contact_p="歡迎以中文來信。", contact_extra="",
     ko_link="한국어 홈페이지",
+    privacy_link="個人資料處理方針（韓文）",
 )
 
 CSS = """
@@ -391,7 +394,7 @@ $icon
   <p>$contact_p</p>$contact_extra
 </div></section>
 </main>
-<footer><div class="wrap"><span>GrowthOneLab（그로스원랩）· $founder</span><span><a href="mailto:$email">$email</a> · <a href="/" hreflang="ko" lang="ko">$ko_link</a></span></div></footer>
+<footer><div class="wrap"><span>GrowthOneLab（그로스원랩）· $founder</span><span><a href="mailto:$email">$email</a> · <a href="/" hreflang="ko" lang="ko">$ko_link</a> · <a href="/privacy/" hreflang="ko" lang="ko">$privacy_link</a></span></div></footer>
 <script>$js</script>
 </body>
 </html>
@@ -436,7 +439,7 @@ def build(root, site, ga_id, icon, email, org_id):
             about_h=d["about_h"], about_p=d["about_p"], founder=d["founder"], portrait_alt=html.escape(d["portrait_alt"]),
             facts="".join(f"<li>{x}</li>" for x in d["facts"]),
             faq_h=d["faq_h"], faq=faq_html, contact_h=d["contact_h"], contact_p=d["contact_p"],
-            contact_extra=(f"\n  <p>{d['contact_extra']}</p>" if d["contact_extra"] else ""), ko_link=d["ko_link"])
+            contact_extra=(f"\n  <p>{d['contact_extra']}</p>" if d["contact_extra"] else ""), ko_link=d["ko_link"], privacy_link=d["privacy_link"])
         path = root / code / "index.html"
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as fh:
